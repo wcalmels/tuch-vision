@@ -1,0 +1,1851 @@
+{
+  "seed": 603,
+  "backend": "tesseract 5.5.0",
+  "n": 36,
+  "policy_sha256": "bd12a95a8d80f4c6b710952c719e398ef12811faab13b82fb823b2e870edc091",
+  "summary": {
+    "base": {
+      "cer": 0.1541999859708193,
+      "wer": 0.312962962962963,
+      "mean_seconds": 0.10635920875000061,
+      "exact": 22
+    },
+    "v05": {
+      "cer": 0.14725554152637488,
+      "wer": 0.2898148148148148,
+      "mean_seconds": 0.12314627844443432,
+      "exact": 22
+    },
+    "v06": {
+      "cer": 0.10896464646464647,
+      "wer": 0.1962962962962963,
+      "mean_seconds": 0.28024916338889877,
+      "exact": 25
+    }
+  },
+  "vs": {
+    "base": {
+      "improved": 7,
+      "equal": 29,
+      "worse": 0
+    },
+    "v05": {
+      "improved": 5,
+      "equal": 30,
+      "worse": 1
+    }
+  },
+  "mean_attempts": 2.25,
+  "max_attempts": 4,
+  "rows": [
+    {
+      "id": "challenge-normal-0",
+      "family": "normal",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Inventory 3700\nReading 80.82 units",
+      "base": "Inventory 3700\nReading 80.82 units",
+      "v05": "Inventory 3700\nReading 80.82 units",
+      "v06": "Inventory 3700\nReading 80.82 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.5798523,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.5798523,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.11305438399995182,
+        "v05": 0.1465030609999758,
+        "v06": 0.12406272200007606
+      }
+    },
+    {
+      "id": "challenge-normal-1",
+      "family": "normal",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Inventory 6324\nReading 67.11 units",
+      "base": "Inventory 6324\nReading 67.11 units",
+      "v05": "Inventory 6324\nReading 67.11 units",
+      "v06": "Inventory 6324\nReading 67.11 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.59874906666664,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.59874906666664,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.11032881799997085,
+        "v05": 0.11527678400000241,
+        "v06": 0.12867143300002226
+      }
+    },
+    {
+      "id": "challenge-normal-2",
+      "family": "normal",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Inventory 9531\nReading 16.19 units",
+      "base": "Inventory 9531\nReading 16.19 units",
+      "v05": "Inventory 9531\nReading 16.19 units",
+      "v06": "Inventory 9531\nReading 16.19 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 95.95279863333333,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.95279863333333,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.09404998900004102,
+        "v05": 0.11603870500005087,
+        "v06": 0.11759341499998754
+      }
+    },
+    {
+      "id": "challenge-normal-3",
+      "family": "normal",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Inventory 8476\nReading 17.77 units",
+      "base": "Inventory 8476\nReading 17.77 units",
+      "v05": "Inventory 8476\nReading 17.77 units",
+      "v06": "Inventory 8476\nReading 17.77 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.72044696666666,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.72044696666666,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.09604486499995346,
+        "v05": 0.11088417999997091,
+        "v06": 0.13581501900000603
+      }
+    },
+    {
+      "id": "challenge-normal-4",
+      "family": "normal",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Inventory 8649\nReading 94.27 units",
+      "base": "Inventory 8649\nReading 94.27 units",
+      "v05": "Inventory 8649\nReading 94.27 units",
+      "v06": "Inventory 8649\nReading 94.27 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.31033813333333,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.31033813333333,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.09280207000006158,
+        "v05": 0.11967439099998955,
+        "v06": 0.1211761239999305
+      }
+    },
+    {
+      "id": "challenge-normal-5",
+      "family": "normal",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Inventory 7701\nReading 33.50 units",
+      "base": "Inventory 7701\nReading 33.50 units",
+      "v05": "Inventory 7701\nReading 33.50 units",
+      "v06": "Inventory 7701\nReading 33.50 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 34,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.43434646666667,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.43434646666667,
+          "chars": 30
+        }
+      ],
+      "seconds": {
+        "base": 0.10115497299989329,
+        "v05": 0.13842106899994633,
+        "v06": 0.12564854499999
+      }
+    },
+    {
+      "id": "challenge-skew-0",
+      "family": "skew",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Technical sheet 2496\nReading 41.32 units",
+      "base": "Technical sheet 2496\nReading 41.32 units",
+      "v05": "Technical sheet 2496\nReading 41.32 units",
+      "v06": "Technical sheet 2496\nReading 41.32 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 95.85419962857144,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.85419962857144,
+          "chars": 35
+        }
+      ],
+      "seconds": {
+        "base": 0.13659534999999323,
+        "v05": 0.13310831400008283,
+        "v06": 0.16730875400003242
+      }
+    },
+    {
+      "id": "challenge-skew-1",
+      "family": "skew",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Technical sheet 8885\nReading 22.97 units",
+      "base": "So itCal Sheet 8885\nReading 22.97 Units",
+      "v05": "So itCal Sheet 8885\nReading 22.97 Units",
+      "v06": "So itCal Sheet 8885\nReading 22.97 Units",
+      "metrics": {
+        "base": {
+          "cer": 0.225,
+          "wer": 0.6666666666666666,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.225,
+          "wer": 0.6666666666666666,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.225,
+          "wer": 0.6666666666666666,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 73.4049566060606,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 73.4049566060606,
+          "chars": 33
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 78.3943847142857,
+          "chars": 35
+        },
+        {
+          "action": "deskew",
+          "confidence": 72.96146177142856,
+          "chars": 35
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 79.07561151612903,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.11198317399998814,
+        "v05": 0.12459361900005206,
+        "v06": 0.48368257300001005
+      }
+    },
+    {
+      "id": "challenge-skew-2",
+      "family": "skew",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Technical sheet 9983\nReading 11.10 units",
+      "base": "ech io\u00ae sheet 9983\npeadind 41.10 nits",
+      "v05": "ech io\u00ae sheet 9983\npeadind 41.10 nits",
+      "v06": "Technical sheet 9983\nReading 11.10 units",
+      "metrics": {
+        "base": {
+          "cer": 0.225,
+          "wer": 0.8333333333333334,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.225,
+          "wer": 0.8333333333333334,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "deskew",
+      "confidence": 96.00518102857143,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 64.21555161290323,
+          "chars": 31
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 95.93968048571429,
+          "chars": 35
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.00518102857143,
+          "chars": 35
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 59.537098437500006,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.09880963900002371,
+        "v05": 0.12436576000004607,
+        "v06": 0.472758072999909
+      }
+    },
+    {
+      "id": "challenge-skew-3",
+      "family": "skew",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Technical sheet 2101\nReading 33.33 units",
+      "base": "eet 210]\nAng 33. 39 Wits",
+      "v05": "eet 210]\nAng 33. 39 Wits",
+      "v06": ".. sheet 2101\nweading 33.33 units",
+      "metrics": {
+        "base": {
+          "cer": 0.55,
+          "wer": 1.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.55,
+          "wer": 1.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.25,
+          "wer": 0.3333333333333333,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "deskew",
+      "confidence": 84.01290514285714,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 47.819599473684214,
+          "chars": 19
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 83.20813053571429,
+          "chars": 28
+        },
+        {
+          "action": "deskew",
+          "confidence": 84.01290514285714,
+          "chars": 28
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 36.883252761904764,
+          "chars": 21
+        }
+      ],
+      "seconds": {
+        "base": 0.10552231500003018,
+        "v05": 0.15521660399997472,
+        "v06": 0.5780266240000174
+      }
+    },
+    {
+      "id": "challenge-skew-4",
+      "family": "skew",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Technical sheet 5775\nReading 66.92 units",
+      "base": "seo spew\u00ae 371 5\n00d 66 92 ys",
+      "v05": "seo spew\u00ae 371 5\n00d 66 92 ys",
+      "v06": "Technical sheet 5775\nReading 66.92 units",
+      "metrics": {
+        "base": {
+          "cer": 0.625,
+          "wer": 1.3333333333333333,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.625,
+          "wer": 1.3333333333333333,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "deskew",
+      "confidence": 96.38808894285714,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 39.05057847619047,
+          "chars": 21
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 96.05409094285713,
+          "chars": 35
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.38808894285714,
+          "chars": 35
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 26.454741958333333,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09979619300008835,
+        "v05": 0.1486927610000066,
+        "v06": 0.4883393390000492
+      }
+    },
+    {
+      "id": "challenge-skew-5",
+      "family": "skew",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Technical sheet 6092\nReading 47.14 units",
+      "base": "lust 6095\nON\u201d> 47 lg Unie.",
+      "v05": "lust 6095\nON\u201d> 47 lg Unie.",
+      "v06": "vneet 6092\n~1g 47.14 units",
+      "metrics": {
+        "base": {
+          "cer": 0.65,
+          "wer": 1.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.65,
+          "wer": 1.0,
+          "characters": 40,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.425,
+          "wer": 0.5,
+          "characters": 40,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "deskew",
+      "confidence": 73.95863736363636,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 56.876518523809516,
+          "chars": 21
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 72.48656195454545,
+          "chars": 22
+        },
+        {
+          "action": "deskew",
+          "confidence": 73.95863736363636,
+          "chars": 22
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 43.1447495,
+          "chars": 18
+        }
+      ],
+      "seconds": {
+        "base": 0.09295552200001111,
+        "v05": 0.11517659099990851,
+        "v06": 0.5112068260000342
+      }
+    },
+    {
+      "id": "challenge-faint-0",
+      "family": "faint",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Calibration 1043\nReading 53.38 units",
+      "base": "Calibration 1043\nReading 53.38 units",
+      "v05": "Calibration 1043\nReading 53.38 units",
+      "v06": "Calibration 1043\nReading 53.38 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.2947233125,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.2947233125,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.10045717800005605,
+        "v05": 0.13259670200000073,
+        "v06": 0.13252010399992287
+      }
+    },
+    {
+      "id": "challenge-faint-1",
+      "family": "faint",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Calibration 5322\nReading 41.21 units",
+      "base": "Calibration 5322\nReading 41.21 units",
+      "v05": "Calibration 5322\nReading 41.21 units",
+      "v06": "Calibration 5322\nReading 41.21 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.66180175,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.66180175,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.10419190200002504,
+        "v05": 0.11444928299999901,
+        "v06": 0.12048041200000625
+      }
+    },
+    {
+      "id": "challenge-faint-2",
+      "family": "faint",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Calibration 8752\nReading 81.38 units",
+      "base": "Calibration 8752\nReading 81.38 units",
+      "v05": "Calibration 8752\nReading 81.38 units",
+      "v06": "Calibration 8752\nReading 81.38 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.56461412499999,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.56461412499999,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.10050489900004322,
+        "v05": 0.11954007199994976,
+        "v06": 0.11690516600003775
+      }
+    },
+    {
+      "id": "challenge-faint-3",
+      "family": "faint",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Calibration 8662\nReading 38.45 units",
+      "base": "Calibration 8662\nReading 38.45 units",
+      "v05": "Calibration 8662\nReading 38.45 units",
+      "v06": "Calibration 8662\nReading 38.45 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.44537209375,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.44537209375,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.10050646699994559,
+        "v05": 0.11245143199994345,
+        "v06": 0.11750077300007433
+      }
+    },
+    {
+      "id": "challenge-faint-4",
+      "family": "faint",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Calibration 6136\nReading 55.67 units",
+      "base": "Calibration 6136\nReading 55.67 units",
+      "v05": "Calibration 6136\nReading 55.67 units",
+      "v06": "Calibration 6136\nReading 55.67 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.6081048125,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.6081048125,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.09387574899994888,
+        "v05": 0.11296528200000466,
+        "v06": 0.11360076400001162
+      }
+    },
+    {
+      "id": "challenge-faint-5",
+      "family": "faint",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Calibration 3156\nReading 16.50 units",
+      "base": "Calibration 3156\nReading 16.50 units",
+      "v05": "Calibration 3156\nReading 16.50 units",
+      "v06": "Calibration 3156\nReading 16.50 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.51027434375,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.51027434375,
+          "chars": 32
+        }
+      ],
+      "seconds": {
+        "base": 0.0948025590000725,
+        "v05": 0.12244734299997617,
+        "v06": 0.11227514400002292
+      }
+    },
+    {
+      "id": "challenge-tiny-0",
+      "family": "tiny",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Section 7120\nReading 96.60 units",
+      "base": "Section 7120\n\u2018Reading 96.60 units",
+      "v05": "Section 7120\n\u2018Reading 96.60 units",
+      "v06": "Section 7120\nReading 96.60 units",
+      "metrics": {
+        "base": {
+          "cer": 0.03125,
+          "wer": 0.2,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.03125,
+          "wer": 0.2,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "contrast_scale2",
+      "confidence": 96.55395939285715,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 65.44839641379309,
+          "chars": 29
+        },
+        {
+          "action": "contrast",
+          "confidence": 75.97587499999999,
+          "chars": 29
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 96.55395939285715,
+          "chars": 28
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 82.58075182142856,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.08475545699991471,
+        "v05": 0.10775555600002917,
+        "v06": 0.4069050250000146
+      }
+    },
+    {
+      "id": "challenge-tiny-1",
+      "family": "tiny",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Section 5116\nReading 68.21 units",
+      "base": "Section 5116\nReading 68.21 units",
+      "v05": "Section 5116\nReading 68.21 units",
+      "v06": "Section 5116\nReading 68.21 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 89.575736,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 89.575736,
+          "chars": 28
+        },
+        {
+          "action": "contrast",
+          "confidence": 94.28419507142858,
+          "chars": 28
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 96.42397775000002,
+          "chars": 28
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 81.50192532142857,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.08926284699998632,
+        "v05": 0.10361050199992405,
+        "v06": 0.3896744449999687
+      }
+    },
+    {
+      "id": "challenge-tiny-2",
+      "family": "tiny",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Section 7757\nReading 24.74 units",
+      "base": "Section 7757\nReading 24.74 units",
+      "v05": "Section 7757\nReading 24.74 units",
+      "v06": "Section 7757\nReading 24.74 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 94.34084296428571,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 94.34084296428571,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.08478250099994966,
+        "v05": 0.09869947200002116,
+        "v06": 0.10596968800007289
+      }
+    },
+    {
+      "id": "challenge-tiny-3",
+      "family": "tiny",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Section 6633\nReading 84.51 units",
+      "base": "Section 6633\nReading 84.51 units",
+      "v05": "Section 6633\nReading 84.51 units",
+      "v06": "Section 6633\nReading 84.51 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.7088015,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.7088015,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.10351989699995556,
+        "v05": 0.11546639099992717,
+        "v06": 0.11833622899996499
+      }
+    },
+    {
+      "id": "challenge-tiny-4",
+      "family": "tiny",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Section 6244\nReading 38.83 units",
+      "base": "Section 6244\nReading 38.83 units",
+      "v05": "Section 6244\nReading 38.83 units",
+      "v06": "Section 6244\nReading 38.83 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 95.74881017857142,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.74881017857142,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.10659028299994588,
+        "v05": 0.11012467999989894,
+        "v06": 0.10684193399993092
+      }
+    },
+    {
+      "id": "challenge-tiny-5",
+      "family": "tiny",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Section 7816\nReading 94.53 units",
+      "base": "Section 7816\nReading 94.53 units",
+      "v05": "Section 7816\nReading 94.53 units",
+      "v06": "Section 7816\nReading 94.53 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 32,
+          "words": 5
+        }
+      },
+      "v05_action": "contrast_sharp",
+      "v06_action": "original",
+      "confidence": 96.37789492857142,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.37789492857142,
+          "chars": 28
+        }
+      ],
+      "seconds": {
+        "base": 0.12580922900008318,
+        "v05": 0.1126073620000625,
+        "v06": 0.11641375200008497
+      }
+    },
+    {
+      "id": "challenge-blur-0",
+      "family": "blur",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Test result 6501\nReading 97.79 units",
+      "base": "Test result 6501\nReading 97.79 units",
+      "v05": "Test result 6501\nReading 97.79 units",
+      "v06": "Test result 6501\nReading 97.79 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.3082494516129,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.3082494516129,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.10386069200001202,
+        "v05": 0.11625530599997091,
+        "v06": 0.1275466370000231
+      }
+    },
+    {
+      "id": "challenge-blur-1",
+      "family": "blur",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Test result 1697\nReading 34.27 units",
+      "base": "Test result 1697\nReading 34.27 units",
+      "v05": "Test result 1697\nReading 34.27 units",
+      "v06": "Test result 1697\nReading 34.27 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.53890606451613,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.53890606451613,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.12693820000004052,
+        "v05": 0.1381783850000602,
+        "v06": 0.12247499199997947
+      }
+    },
+    {
+      "id": "challenge-blur-2",
+      "family": "blur",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Test result 7694\nReading 16.36 units",
+      "base": "Test result 7694\nReading 16.36 units",
+      "v05": "Test result 7694\nReading 16.36 units",
+      "v06": "Test result 7694\nReading 16.36 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 96.36854832258062,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.36854832258062,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.11968243700005132,
+        "v05": 0.1264727770000036,
+        "v06": 0.11348573999998735
+      }
+    },
+    {
+      "id": "challenge-blur-3",
+      "family": "blur",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Test result 8723\nReading 34.74 units",
+      "base": "Test result 8723\nReading 34.74 units",
+      "v05": "Test result 8723\nReading 34.74 units",
+      "v06": "Test result 8723\nReading 34.74 units",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "contrast_sharp",
+      "v06_action": "original",
+      "confidence": 95.41545625806451,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.41545625806451,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.11750064700004259,
+        "v05": 0.13189940099994146,
+        "v06": 0.16358661099991423
+      }
+    },
+    {
+      "id": "challenge-blur-4",
+      "family": "blur",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Test result 9797\nReading 78.50 units",
+      "base": "\u2018Test result 9797\nReacting \u201c8 0 unite",
+      "v05": "\u2018Test result 9797\nReading 78.50 units",
+      "v06": "\u2018Test result 9797\nReading 78.50 units",
+      "metrics": {
+        "base": {
+          "cer": 0.19444444444444445,
+          "wer": 0.8333333333333334,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.027777777777777776,
+          "wer": 0.16666666666666666,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.027777777777777776,
+          "wer": 0.16666666666666666,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "contrast_sharp",
+      "v06_action": "contrast_sharp",
+      "confidence": 82.580944875,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 54.64373019354839,
+          "chars": 31
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 72.87912277419355,
+          "chars": 31
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 82.580944875,
+          "chars": 32
+        },
+        {
+          "action": "scale2",
+          "confidence": 36.34451138709678,
+          "chars": 31
+        }
+      ],
+      "seconds": {
+        "base": 0.11731075900001997,
+        "v05": 0.13784548399996766,
+        "v06": 0.5310086260000162
+      }
+    },
+    {
+      "id": "challenge-blur-5",
+      "family": "blur",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Test result 7893\nReading 61.95 units",
+      "base": "Test reewlt eee\nRooting 61 1) erate",
+      "v05": "Test reewlt eee\nRooting 61.95) write",
+      "v06": "Test reewlt lee\nReoting 61 1) write",
+      "metrics": {
+        "base": {
+          "cer": 0.4444444444444444,
+          "wer": 1.0,
+          "characters": 36,
+          "words": 6
+        },
+        "v05": {
+          "cer": 0.3611111111111111,
+          "wer": 0.8333333333333334,
+          "characters": 36,
+          "words": 6
+        },
+        "v06": {
+          "cer": 0.3888888888888889,
+          "wer": 1.0,
+          "characters": 36,
+          "words": 6
+        }
+      },
+      "v05_action": "contrast_sharp",
+      "v06_action": "contrast_sharp_scale2",
+      "confidence": 43.69066062068965,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 33.477170413793104,
+          "chars": 29
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 43.69066062068965,
+          "chars": 29
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 40.26386867741935,
+          "chars": 31
+        },
+        {
+          "action": "scale2",
+          "confidence": 37.76172944827586,
+          "chars": 29
+        }
+      ],
+      "seconds": {
+        "base": 0.13751406500000485,
+        "v05": 0.12509282100006658,
+        "v06": 0.558208411999999
+      }
+    },
+    {
+      "id": "challenge-mixed-0",
+      "family": "mixed",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Material 6482\nReading 49.56 units",
+      "base": "NE S462\nReading 49.56 units",
+      "v05": "NE S462\nReading 49.56 units",
+      "v06": "NE S462\nReading 49.56 units",
+      "metrics": {
+        "base": {
+          "cer": 0.30303030303030304,
+          "wer": 0.4,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.30303030303030304,
+          "wer": 0.4,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.30303030303030304,
+          "wer": 0.4,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 79.52017860869566,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 79.52017860869566,
+          "chars": 23
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 34.077461,
+          "chars": 2
+        },
+        {
+          "action": "deskew",
+          "confidence": 23.406548,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 77.38015736363636,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.11317049999991013,
+        "v05": 0.11609208300001228,
+        "v06": 0.5074964300000602
+      }
+    },
+    {
+      "id": "challenge-mixed-1",
+      "family": "mixed",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Material 4506\nReading 19.96 units",
+      "base": "material 4506\nReading 19.96 units",
+      "v05": "material 4506\nReading 19.96 units",
+      "v06": "material 4506\nReading 19.96 units",
+      "metrics": {
+        "base": {
+          "cer": 0.030303030303030304,
+          "wer": 0.2,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.030303030303030304,
+          "wer": 0.2,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.030303030303030304,
+          "wer": 0.2,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 75.74544506896551,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 75.74544506896551,
+          "chars": 29
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 38.108883,
+          "chars": 3
+        },
+        {
+          "action": "deskew",
+          "confidence": 33.89006,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 52.45747144827587,
+          "chars": 29
+        }
+      ],
+      "seconds": {
+        "base": 0.1206930820000025,
+        "v05": 0.11828951600000437,
+        "v06": 0.45027704000005997
+      }
+    },
+    {
+      "id": "challenge-mixed-2",
+      "family": "mixed",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Material 2090\nReading 76.39 units",
+      "base": "/ ding 76.39 Units",
+      "v05": "/ ding 76.39 Units",
+      "v06": "/ ding 76.39 Units",
+      "metrics": {
+        "base": {
+          "cer": 0.5151515151515151,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.5151515151515151,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.5151515151515151,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 65.36978260000001,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 65.36978260000001,
+          "chars": 15
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 50.963623000000005,
+          "chars": 3
+        },
+        {
+          "action": "deskew",
+          "confidence": 49.36132,
+          "chars": 3
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 59.16965718749999,
+          "chars": 16
+        }
+      ],
+      "seconds": {
+        "base": 0.08413239200001499,
+        "v05": 0.11704248399996686,
+        "v06": 0.477162728000053
+      }
+    },
+    {
+      "id": "challenge-mixed-3",
+      "family": "mixed",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Material 9352\nReading 93.17 units",
+      "base": "ware 9357\npeadin? 93.31 unit",
+      "v05": "ware 9357\npeadin? 93.31 unit",
+      "v06": "ware 9357\npeadin? 93.31 unit",
+      "metrics": {
+        "base": {
+          "cer": 0.36363636363636365,
+          "wer": 1.0,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.36363636363636365,
+          "wer": 1.0,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.36363636363636365,
+          "wer": 1.0,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 52.7498095,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 52.7498095,
+          "chars": 24
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 61.37822,
+          "chars": 1
+        },
+        {
+          "action": "deskew",
+          "confidence": 56.026997,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 30.568690076923072,
+          "chars": 26
+        }
+      ],
+      "seconds": {
+        "base": 0.1137145860000146,
+        "v05": 0.1313342849999799,
+        "v06": 0.553387765000025
+      }
+    },
+    {
+      "id": "challenge-mixed-4",
+      "family": "mixed",
+      "font": "DejaVuSerif.ttf",
+      "expected": "Material 5983\nReading 51.35 units",
+      "base": "Ag 51.35 Units",
+      "v05": "Ag 51.35 Units",
+      "v06": "Ag 51.35 Units",
+      "metrics": {
+        "base": {
+          "cer": 0.6363636363636364,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.6363636363636364,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.6363636363636364,
+          "wer": 0.8,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 70.35063041666666,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 70.35063041666666,
+          "chars": 12
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 41.839203,
+          "chars": 1
+        },
+        {
+          "action": "deskew",
+          "confidence": 39.400043,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 54.25263990909091,
+          "chars": 11
+        }
+      ],
+      "seconds": {
+        "base": 0.12292604399999618,
+        "v05": 0.13406320499996127,
+        "v06": 0.5284498980000762
+      }
+    },
+    {
+      "id": "challenge-mixed-5",
+      "family": "mixed",
+      "font": "DejaVuSansMono.ttf",
+      "expected": "Material 9440\nReading 28.64 units",
+      "base": "are AA\ngeod? pi) oh yn?",
+      "v05": "are AA\ngeod? pi) oh yn?",
+      "v06": "are AA\ngeod? pi) oh yn?",
+      "metrics": {
+        "base": {
+          "cer": 0.7575757575757576,
+          "wer": 1.2,
+          "characters": 33,
+          "words": 5
+        },
+        "v05": {
+          "cer": 0.7575757575757576,
+          "wer": 1.2,
+          "characters": 33,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.7575757575757576,
+          "wer": 1.2,
+          "characters": 33,
+          "words": 5
+        }
+      },
+      "v05_action": "original",
+      "v06_action": "original",
+      "confidence": 34.19115983333333,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 34.19115983333333,
+          "chars": 18
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 17.039795,
+          "chars": 1
+        },
+        {
+          "action": "deskew",
+          "confidence": 30.302353,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 27.856381578947367,
+          "chars": 19
+        }
+      ],
+      "seconds": {
+        "base": 0.109331850999979,
+        "v05": 0.13003436099995724,
+        "v06": 0.5441721199999847
+      }
+    }
+  ]
+}
