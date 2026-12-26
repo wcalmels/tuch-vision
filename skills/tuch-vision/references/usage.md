@@ -127,3 +127,5 @@ V0.9: optional experimental `--coverage-shadow` only with `--observer --ocr`. It
 V0.10: `--recovery-shadow` requires `--observer --ocr`; unverified suggested text is separate from the original. See recovery.md.
 
 V0.11 experimental `--selector-shadow` requires `--observer --ocr` and is mutually exclusive with `--recovery-shadow`. Original text remains unmodified. See selector.md.
+
+V0.12 experimental `--insight-shadow` requires `--observer --ocr`, exclusive of other recovery modes. Optional `--insight-budget` 0..6 (default 6); exhausted budget requires review. See insight.md.
