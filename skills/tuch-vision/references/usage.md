@@ -1,4 +1,4 @@
-# Usage / Uso — V0.6
+# Usage / Uso — V0.7
 
 Requires Python 3.11+ and MIT core 0.2.1 (pinned commit
 441988db084e640a29461a59ee859d57946e1733).
@@ -94,3 +94,28 @@ Benchmark (fresh synthetic set; no training from this result):
 Español: --multipath es experimental. Máximo cuatro llamadas OCR por imagen,
 selección por confianza y cobertura, sin garantizar exactitud. Mantener los
 modos original y adaptativo V0.5 para comparación.
+
+## V0.7 experimental critical observer
+    python scripts/audit.py screens --project /path/book --input screenshots --out observer-report.md --ocr --ocr-lang eng --observer
+    python scripts/audit.py figures --project /path/book --input manuscript.docx --out observer-figures.md --ocr --observer
+
+Do not combine --observer, --multipath or --adaptive. Observer compares complete
+transcriptions from bounded routes (at most four calls; each OCR timeout 30s).
+It can stop after two high-confidence exact-agreement calls. Exact agreement
+means whitespace-normalized text equality, not proof. Eligible routes retain
+V0.6 confidence/coverage checks. The observer may prefer an eligible route
+supported by identical text, and never stitches fragments of different results.
+Human-review reasons include insufficient exact agreement, low confidence,
+empty output, discrepancies among credible routes (including standalone numeric
+tokens), comparison length limit, failed route, and unvalidated language.
+The report flags these and JSON includes observer review count, policy SHA256
+and attempted routes. All candidate routes use Tesseract; they may share errors.
+No-review means only no detected trigger, not accuracy certification. Review
+numbers against original images before relying on them; no auto-correction.
+Other languages use one native OCR call and require review in observer mode.
+No user-file learning or external data transmission; only aggregate frozen
+synthetic evidence in observer-registry.json, no persistent customer memory.
+
+Español: el observador señala discrepancias y solicita revisión humana. No
+confirma exactitud aunque varias rutas coincidan. Los modelos siguen siendo
+correlacionados. No se ha validado español ni documentos reales.
