@@ -40,8 +40,12 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str):
+def audit_units(units, language: str, *, adaptive=False):
     rows = []
+    policy = None
+    if adaptive:
+        from adaptive import adaptive_recognize, load_policy
+        policy = load_policy()
     for u in units:
         if u.kind != "image":
             continue
@@ -49,8 +53,12 @@ def audit_units(units, language: str):
             rows.append({"id": u.figure_id, "status": "missing_media", "text": ""})
             continue
         try:
-            value = recognize(u.image_path, language)
-            rows.append({"id": u.figure_id, "status": "recognized" if value else "empty", "text": value})
+            if adaptive:
+                details = adaptive_recognize(u.image_path, language, policy)
+            else:
+                details = {"text": recognize(u.image_path, language), "action":"original","fallback":False}
+            value = details["text"]
+            rows.append({"id": u.figure_id, "status": "recognized" if value else "empty", **details})
         except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
             rows.append({"id": u.figure_id, "status": "failed", "text": ""})
     return rows
@@ -63,7 +71,10 @@ def markdown(rows, language):
     for row in rows:
         # Indented code block keeps document text literal in Markdown.
         safe_id = str(row["id"]).replace("\n", " ").replace("\r", " ")
-        lines += [f"- {safe_id}: {row['status']}", ""]
+        treatment = row.get("action","none")
+        fallback = " (fallback to original)" if row.get("fallback") else ""
+        group = row.get("group","not_classified")
+        lines += [f"- {safe_id}: {row['status']} | treatment: {treatment}{fallback} | group: {group}", ""]
         if row["text"]:
             lines += ["    " + line for line in row["text"].splitlines()] + [""]
     return "\n".join(lines)
