@@ -34,3 +34,14 @@ Actual FlowCert/TADE/PhiCS not executed. Classification CONDITIONAL.
 
 ## V0.13.0 actual execution
 140/140 adapter tests (125 inherited + 15 new), 6/6 inherited real-engine integration checks, 5/5 original smoke functions, CLI supervisor dispatch/full-vs-zero budget mandatory review and baseline preservation. Policy derived only from V0.12 historic paired trial (both prior splits now training) and fixed before fresh test. Context (nonempty baseline lines:original OCR attempts): 1:2 -> V0.12 (17 historic samples; 61/50/49 attempts V0.10/11/12); 1:4 -> V0.11 (11 samples 30/25/30); 2:2 -> V0.10 (2 samples, insufficient support); 2:4 -> V0.11 (4 samples 16/13/17). 48 new synthetic images, distinct seeds and font pairs, eight shared families. Development V0.10 66 -> supervisor 58 extra attempts (-12.121%); heldout 65 -> 60 (-7.692%). Pooled 131 -> 118 (-9.924%); V0.11 117, V0.12 109 on same corpus. Common baseline 152 attempts, total 283 -> 270 (-4.594%). Supervisor choices V0.10 2, V0.11 22, V0.12 11, skip 13; 14 cache hits. Zero differences vs V0.10; 25 suggestions and 22/48 exact texts each, mean CER 10.4235% each. Held-out fails fixed >=10% threshold, REJECTED_BY_GATE. No post-hoc retuning. Actual TADE metadata candidate and qualified V0.10 dependency, actual FlowCert digest; verified training reference to historic rejected V0.12 record and five-record lineage. PhiCS editorial unchanged. Explicit budget option and baseline text preservation; no real-world/multilingual validation, runtime or monetary savings claim. Historical aggregate cost ranking may not generalize to mixed cache or new corpus.
+
+## V0.14 pilot evidence
+See pilot-results.json. Synthetic PDF render fixtures are not real documents.
+Language availability is checked before each run. No automatic deployment
+even when the real-data evidence gate passes.
+
+Observed regression: 156 unit tests PASS, six external engine checks PASS,
+five core smoke checks PASS and five-record supervisor lineage verified.
+Offline local-source core installation in a fresh system-site-packages venv
+PASS (pre-existing shared dependencies; not a clean dependency installation).
+Pinned remote bootstrap and target agent integration not executed.
