@@ -21,3 +21,6 @@ not store customer data, learn online or modify policy at runtime.
 Real documents, multilingual benchmarks, actual FlowCert/TADE/PhiCS, clean
 installation and target agents/marketplace verification remain pending.
 No commercial listing or billing enabled. MIT candidate, opt-in.
+
+## V0.8.0 — optional engine integration
+Actual opt-in local connectors for FlowCert digest, TADE candidate metadata and PhiCS editorial signals. Independent trusted installs required; no proprietary code bundled. No autonomous policy changes, OCR improvement claim, scientific certificate or publication guarantee. See engines.md.
