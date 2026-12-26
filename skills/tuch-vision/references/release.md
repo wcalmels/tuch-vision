@@ -36,3 +36,6 @@ Resource-aware candidate: exact raster cache and impossible-prefix pruning. No a
 
 ## V0.12.0
 Risk-first scout/corroboration split, sparse insertion feasibility, hard per-image resource budget and four-attempt counterfactual. Records rejected V0.11 as negative reference, not promoted dependency. No automatic OCR substitution or promotion.
+
+## V0.13.0
+Fixed contextual policy derived from historical V0.12 paired cost evidence with support and equivalence gates, conservative fallback and shared ephemeral cache. No production promotion or automatic substitution. Five-record provenance chain includes policy derivation from prior negative result.
