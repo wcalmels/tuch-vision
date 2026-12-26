@@ -1,0 +1,227 @@
+"""Local, audit-only TUCH-Vision 0.3.0 adapter; Python 3.11+."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+from zipfile import ZipFile
+
+VERSION = "0.3.0"
+CORE_VERSION = "0.2.1"
+MAX_FILE = 50 * 1024 * 1024
+MAX_EXPANDED = 250 * 1024 * 1024
+MAX_IMAGES = 200
+MAX_PIXELS = 25_000_000
+
+
+def doctor():
+    result = {"skill_version": VERSION, "python": sys.version.split()[0],
+              "core_version": None, "core_ready": False, "ocr_backends": [],
+              "phics": "not_enabled", "spectral": "not_enabled"}
+    try:
+        import tuch_vision
+        from tuch_vision.vision.ocr import available_backends
+        result["core_version"] = tuch_vision.__version__
+        result["core_ready"] = tuch_vision.__version__ == CORE_VERSION
+        result["ocr_backends"] = available_backends()
+    except Exception as exc:
+        result["error"] = type(exc).__name__
+    return result
+
+
+def inside(root, value, *, exists=True):
+    p = Path(value)
+    p = p if p.is_absolute() else root / p
+    resolved = p.resolve(strict=exists)
+    if not resolved.is_relative_to(root):
+        raise ValueError("path must stay inside authorized project")
+    # Reject explicit symlinks in the path, including dangling output links.
+    for part in (p, *p.parents):
+        if part == root:
+            break
+        if part.is_symlink():
+            raise ValueError("symlink paths are not accepted")
+    return resolved
+
+
+def file_limit(p):
+    if not p.is_file() or p.stat().st_size > MAX_FILE:
+        raise ValueError("expected a regular file of at most 50 MiB")
+
+
+def image_limit(source):
+    from PIL import Image
+    with Image.open(source) as im:
+        w, h = im.size
+        if w * h > MAX_PIXELS or max(w, h) > 20000:
+            raise ValueError("image exceeds pixel limit")
+
+
+def check_docx(p, *, figures=False):
+    file_limit(p)
+    if p.suffix.lower() != ".docx":
+        raise ValueError("expected DOCX")
+    with ZipFile(p) as z:
+        entries = z.infolist()
+        if len(entries) > 10000 or sum(i.file_size for i in entries) > MAX_EXPANDED:
+            raise ValueError("DOCX expanded size or entry count exceeds limit")
+        if "word/document.xml" not in z.namelist():
+            raise ValueError("not a Word document")
+        media = [i for i in entries if i.filename.startswith("word/media/")]
+        if len(media) > MAX_IMAGES:
+            raise ValueError("too many embedded media files")
+        if figures:
+            names = set()
+            for item in media:
+                name = Path(item.filename).name
+                if name in names or name in ("", ".", "..") or item.is_dir():
+                    raise ValueError("ambiguous embedded media name")
+                names.add(name)
+                if item.file_size > MAX_FILE:
+                    raise ValueError("embedded media too large")
+                with z.open(item) as stream:
+                    image_limit(stream)
+
+
+def check_folder(p, extensions, *, case_sensitive=False):
+    if not p.is_dir():
+        raise ValueError("expected image folder")
+    n = total = 0
+    for child in p.iterdir():
+        if child.is_symlink():
+            raise ValueError("symlinks inside input folders are not accepted")
+        suffix = child.suffix if case_sensitive else child.suffix.lower()
+        if child.is_file() and suffix in extensions:
+            file_limit(child)
+            image_limit(child)
+            total += child.stat().st_size
+            n += 1
+            if n > MAX_IMAGES or total > MAX_EXPANDED:
+                raise ValueError("folder exceeds image count or byte limit")
+    if n == 0:
+        raise ValueError("no supported images found")
+
+
+def health_report(root):
+    from tuch_vision.profile import load_profile
+    from tuch_vision.signals import collect_chapters, book_aggregate
+    profile = root / "manuscript.toml"
+    if profile.exists() or profile.is_symlink():
+        file_limit(inside(root, profile))
+    prof = load_profile(root)
+    outline = inside(root, prof.path("outline"))
+    drafts = inside(root, prof.path("drafts"))
+    approved = inside(root, prof.path("approved"))
+    if not drafts.is_dir() or not approved.is_dir():
+        raise ValueError("drafts and approved must be directories")
+    file_limit(outline)
+    data = json.loads(outline.read_text(encoding="utf-8"))
+    from tuch_vision.signals import _iter_units
+    ids = set()
+    for u in _iter_units(data):
+        cid = u.get("id")
+        if not isinstance(cid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", cid) or cid in ids:
+            raise ValueError("chapter IDs must be unique safe identifiers")
+        ids.add(cid)
+        for folder in (drafts, approved):
+            inside(root, folder / (cid + ".md"), exists=False)
+    if not ids:
+        raise ValueError("no editorial units in outline")
+    chapters = collect_chapters(data, drafts, approved)
+    aggregate = book_aggregate(chapters)
+    lines = ["# Editorial progress", "",
+             "Declared outline values and Markdown file presence. PhiCS and spectral scoring not executed.", ""]
+    for key, val in aggregate.items():
+        lines.append(f"- {key}: {val:.3f}")
+    lines += ["", "| Chapter ID | Declared words | Target | File present |", "|---|---:|---:|---|"]
+    for ch in chapters:
+        lines.append(f"| {ch.chapter_id} | {ch.words_current} | {ch.words_target} | {ch.has_file} |")
+    return "\n".join(lines) + "\n", len(chapters)
+
+
+def audit(args):
+    root = Path(args.project).resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError("project directory required")
+    out = inside(root, args.out, exists=False)
+    if out.suffix.lower() != ".md" or out.exists() or not out.parent.is_dir():
+        raise ValueError("output must be a new Markdown file in an existing project folder")
+    info = doctor()
+    if not info["core_ready"]:
+        raise RuntimeError("core 0.2.1 unavailable; run doctor")
+    if args.ocr and not info["ocr_backends"]:
+        raise RuntimeError("OCR requested but no local backend detected")
+    if args.mode == "health":
+        report, units = health_report(root)
+        status = "completed"  # not a certification
+    else:
+        source = inside(root, args.input)
+        if args.mode == "toc":
+            check_docx(source)
+            from tuch_vision.toc import run_toc
+            r = run_toc(source, action="audit", max_level=args.levels)
+            units, report = r.heading_count, r.to_markdown()
+            status = "review" if not r.ok else "completed"
+        else:
+            from tuch_vision.vision import VisionAgent
+
+            class LocalVision(VisionAgent):
+                def _score_spectral(self, channels=None):
+                    return ["Spectral integration disabled by skill adapter."]
+
+            with tempfile.TemporaryDirectory(prefix="tuch-vision-") as work:
+                agent = LocalVision(do_ocr=args.ocr, use_phics=False, verbose=False,
+                                    work_dir=Path(work))
+                if args.mode == "figures" and source.is_file():
+                    check_docx(source, figures=True)
+                    r = agent.audit_docx(source)
+                elif args.mode == "figures":
+                    check_folder(source, {".png", ".jpg"}, case_sensitive=True)
+                    r = agent.audit_folder(source)
+                else:
+                    check_folder(source, {".png", ".jpg", ".jpeg", ".webp", ".bmp"})
+                    r = agent.audit_screens(source, recursive=False)
+                units, report = len(r.units), r.to_markdown()
+                status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
+    header = (f"<!-- TUCH-Vision Skill {VERSION}; core {CORE_VERSION}; mode {args.mode}; "
+              f"OCR requested {args.ocr}; PhiCS disabled; spectral disabled -->\n\n")
+    # Exclusive creation: no overwrite, even if another process creates the file first.
+    with out.open("x", encoding="utf-8") as stream:
+        stream.write(header + report)
+    return {"status": status, "units": units, "report": str(out),
+            "ocr_requested": args.ocr, "phics": "not_executed", "spectral": "not_executed"}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="mode", required=True)
+    sub.add_parser("doctor")
+    for mode in ("figures", "screens", "toc", "health"):
+        p = sub.add_parser(mode)
+        p.add_argument("--project", required=True)
+        p.add_argument("--out", required=True)
+        if mode != "health":
+            p.add_argument("--input", required=True)
+        if mode in ("figures", "screens"):
+            p.add_argument("--ocr", action="store_true")
+        else:
+            p.set_defaults(ocr=False)
+        if mode == "toc":
+            p.add_argument("--levels", type=int, choices=(1, 2, 3), default=2)
+    args = parser.parse_args(argv)
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            result = doctor() if args.mode == "doctor" else audit(args)
+        print(json.dumps(result, ensure_ascii=False))
+        return 0 if args.mode != "doctor" or result["core_ready"] else 2
+    except Exception as exc:
+        print(json.dumps({"status": "error", "error": str(exc), "type": type(exc).__name__}))
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
