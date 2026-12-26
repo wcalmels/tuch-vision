@@ -30,3 +30,6 @@ Added a fixed layout-coverage shadow candidate and a hash-linked synthetic strat
 
 ## V0.10.0
 Bounded candidate recombination: coverage gate + two contrast/scale routes on line crops, strict unique insertion, shadow-only suggestion. Historical V0.9 evidence preserved and recovery candidate appended. No automatic activation.
+
+## V0.11.0
+Resource-aware candidate: exact raster cache and impossible-prefix pruning. No autonomous learning or promotion. Previous strategy lineage retained with new third result record. No real-world or multilingual efficacy claim.
