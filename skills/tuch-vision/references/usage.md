@@ -141,3 +141,7 @@ No experimental engine or cloud API is required.
 ## V0.15 structured documents
 See docintel.md and docintel-manifest-example.json. Separate opt-in command,
 no change to original audit or OCR modes. Local report includes selected fields.
+
+## V0.16 table and reconciliation workflow
+Use semantic.py and semantic-manifest-example.json; see semantic.md for supported
+formats and strict limitations. Never use results to authorize payment.
