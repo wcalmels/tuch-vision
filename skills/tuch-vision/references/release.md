@@ -33,3 +33,6 @@ Bounded candidate recombination: coverage gate + two contrast/scale routes on li
 
 ## V0.11.0
 Resource-aware candidate: exact raster cache and impossible-prefix pruning. No autonomous learning or promotion. Previous strategy lineage retained with new third result record. No real-world or multilingual efficacy claim.
+
+## V0.12.0
+Risk-first scout/corroboration split, sparse insertion feasibility, hard per-image resource budget and four-attempt counterfactual. Records rejected V0.11 as negative reference, not promoted dependency. No automatic OCR substitution or promotion.
