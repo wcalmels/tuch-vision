@@ -39,3 +39,11 @@ Risk-first scout/corroboration split, sparse insertion feasibility, hard per-ima
 
 ## V0.13.0
 Fixed contextual policy derived from historical V0.12 paired cost evidence with support and equivalence gates, conservative fallback and shared ephemeral cache. No production promotion or automatic substitution. Five-record provenance chain includes policy derivation from prior negative result.
+
+## V0.14.0 — bilingual commercial pilot
+
+Adds a local, independent native-OCR pilot with bounded manifest input, per-language
+preflight, real/synthetic separation, latency and quality metrics, and an explicit
+evidence gate. The benchmark uses synthetic PDF-rendered pages; Spanish is blocked
+in the observed environment. No commercial release, real-data validation, policy
+promotion, or production authorization. See commercial.md and pilot-results.json.
