@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.13.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.14.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
