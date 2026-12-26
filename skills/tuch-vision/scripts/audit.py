@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.7.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.8.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -107,7 +107,7 @@ def check_folder(p, extensions, *, case_sensitive=False):
         raise ValueError("no supported images found")
 
 
-def health_report(root):
+def health_report(root, *, with_signals=False):
     from tuch_vision.profile import load_profile
     from tuch_vision.signals import collect_chapters, book_aggregate
     profile = root / "manuscript.toml"
@@ -135,13 +135,16 @@ def health_report(root):
     chapters = collect_chapters(data, drafts, approved)
     aggregate = book_aggregate(chapters)
     lines = ["# Editorial progress", "",
-             "Declared outline values and Markdown file presence. PhiCS and spectral scoring not executed.", ""]
+             "Declared outline values and Markdown file presence. This section does not contain PhiCS or spectral scoring.", ""]
     for key, val in aggregate.items():
         lines.append(f"- {key}: {val:.3f}")
     lines += ["", "| Chapter ID | Declared words | Target | File present |", "|---|---:|---:|---|"]
     for ch in chapters:
         lines.append(f"| {ch.chapter_id} | {ch.words_current} | {ch.words_target} | {ch.has_file} |")
-    return "\n".join(lines) + "\n", len(chapters)
+    result = ("\n".join(lines) + "\n", len(chapters))
+    if with_signals:
+        return (*result, [{"approved":ch.status=="approved" and (approved / (ch.chapter_id + ".md")).is_file(), "signals":ch.as_dict()} for ch in chapters])
+    return result
 
 
 def audit(args):
@@ -165,8 +168,13 @@ def audit(args):
     policy_sha = None
     route_attempts = None
     observer_reviews = None
+    chapters = None
+    integration = None
     if args.mode == "health":
-        report, units = health_report(root)
+        if getattr(args,"engines",False):
+            report, units, chapters = health_report(root, with_signals=True)
+        else:
+            report, units = health_report(root)
         status = "completed"  # not a certification
     else:
         source = inside(root, args.input)
@@ -219,13 +227,19 @@ def audit(args):
                     report += ocr_markdown(rows, args.ocr_lang)
                     if not rows or any(row["status"] != "recognized" or row.get("review",False) for row in rows):
                         status = "review"
+    if getattr(args,"engines",False):
+        from engines import bundle, markdown
+        integration = bundle(args.mode,status,units,report,chapters,ocr_counts)
+        report += markdown(integration)
+        if integration["review"]:
+            status = "review"
     header = (f"<!-- TUCH-Vision Skill {VERSION}; core {CORE_VERSION}; mode {args.mode}; "
-              f"OCR requested {args.ocr}; adaptive {args.adaptive}; multipath {args.multipath}; observer {args.observer}; PhiCS disabled; spectral disabled -->\n\n")
+              f"OCR requested {args.ocr}; adaptive {args.adaptive}; multipath {args.multipath}; observer {args.observer}; external engines {bool(integration)}; spectral disabled -->\n\n")
     # Exclusive creation: no overwrite, even if another process creates the file first.
     with out.open("x", encoding="utf-8") as stream:
         stream.write(header + report)
     return {"status": status, "units": units, "report": str(out),
-            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "multipath":args.multipath, "observer":args.observer,"observer_reviews":observer_reviews, "route_attempts":route_attempts, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": "not_executed", "spectral": "not_executed"}
+            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "multipath":args.multipath, "observer":args.observer,"observer_reviews":observer_reviews, "route_attempts":route_attempts, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": integration["results"]["phics"]["status"] if integration else "not_executed", "spectral": "not_executed", "engines": integration}
 
 
 def main(argv=None):
@@ -236,6 +250,7 @@ def main(argv=None):
         p = sub.add_parser(mode)
         p.add_argument("--project", required=True)
         p.add_argument("--out", required=True)
+        p.add_argument("--engines", action="store_true", help="explicit opt-in to trusted local FlowCert, TADE and PhiCS imports")
         if mode != "health":
             p.add_argument("--input", required=True)
         if mode in ("figures", "screens"):
