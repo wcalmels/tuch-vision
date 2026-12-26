@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.5.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.6.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -156,11 +156,14 @@ def audit(args):
         raise RuntimeError("core 0.2.1 unavailable; run doctor")
     if args.ocr and (not info["native_ocr"]["available"] or args.ocr_lang not in info["native_ocr"]["languages"]):
         raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
-    if args.adaptive and not args.ocr:
-        raise ValueError("--adaptive requires --ocr")
+    if (args.adaptive or args.multipath) and not args.ocr:
+        raise ValueError("adaptive/multipath requires --ocr")
+    if args.adaptive and args.multipath:
+        raise ValueError("select only one adaptive mode")
     ocr_counts = None
     treatment_counts = None
     policy_sha = None
+    route_attempts = None
     if args.mode == "health":
         report, units = health_report(root)
         status = "completed"  # not a certification
@@ -194,9 +197,13 @@ def audit(args):
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
                 if args.ocr:
-                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive)
-                    if args.adaptive:
-                        from adaptive import policy_digest
+                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath)
+                    if args.adaptive or args.multipath:
+                        if args.multipath:
+                            from multipath import policy_digest
+                            route_attempts=sum(len(row.get("attempts",[])) for row in rows)
+                        else:
+                            from adaptive import policy_digest
                         policy_sha = policy_digest()
                         treatment_counts = {}
                         for row in rows:
@@ -208,12 +215,12 @@ def audit(args):
                     if not rows or any(row["status"] != "recognized" for row in rows):
                         status = "review"
     header = (f"<!-- TUCH-Vision Skill {VERSION}; core {CORE_VERSION}; mode {args.mode}; "
-              f"OCR requested {args.ocr}; adaptive {args.adaptive}; PhiCS disabled; spectral disabled -->\n\n")
+              f"OCR requested {args.ocr}; adaptive {args.adaptive}; multipath {args.multipath}; PhiCS disabled; spectral disabled -->\n\n")
     # Exclusive creation: no overwrite, even if another process creates the file first.
     with out.open("x", encoding="utf-8") as stream:
         stream.write(header + report)
     return {"status": status, "units": units, "report": str(out),
-            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": "not_executed", "spectral": "not_executed"}
+            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "multipath":args.multipath, "route_attempts":route_attempts, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": "not_executed", "spectral": "not_executed"}
 
 
 def main(argv=None):
@@ -230,8 +237,9 @@ def main(argv=None):
             p.add_argument("--ocr", action="store_true")
             p.add_argument("--ocr-lang", default="eng")
             p.add_argument("--adaptive", action="store_true")
+            p.add_argument("--multipath",action="store_true")
         else:
-            p.set_defaults(ocr=False, adaptive=False)
+            p.set_defaults(ocr=False, adaptive=False, multipath=False)
         if mode == "toc":
             p.add_argument("--levels", type=int, choices=(1, 2, 3), default=2)
     args = parser.parse_args(argv)
