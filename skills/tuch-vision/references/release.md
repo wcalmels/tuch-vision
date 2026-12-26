@@ -24,3 +24,6 @@ No commercial listing or billing enabled. MIT candidate, opt-in.
 
 ## V0.8.0 — optional engine integration
 Actual opt-in local connectors for FlowCert digest, TADE candidate metadata and PhiCS editorial signals. Independent trusted installs required; no proprietary code bundled. No autonomous policy changes, OCR improvement claim, scientific certificate or publication guarantee. See engines.md.
+
+## V0.9.0
+Added a fixed layout-coverage shadow candidate and a hash-linked synthetic strategy evaluation registry. TADE validates candidate metadata; FlowCert verifies the evidence digest. No automatic promotion or change to OCR selection; PhiCS retains V0.8 scope.
