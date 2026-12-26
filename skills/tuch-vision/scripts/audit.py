@@ -1,7 +1,8 @@
-"""Local, audit-only TUCH-Vision 0.3.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.4.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
+from ocr_local import probe as ocr_probe, audit_units, markdown as ocr_markdown
 import contextlib
 import json
 import re
@@ -10,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -21,7 +22,7 @@ MAX_PIXELS = 25_000_000
 def doctor():
     result = {"skill_version": VERSION, "python": sys.version.split()[0],
               "core_version": None, "core_ready": False, "ocr_backends": [],
-              "phics": "not_enabled", "spectral": "not_enabled"}
+              "phics": "not_enabled", "spectral": "not_enabled", "native_ocr": ocr_probe()}
     try:
         import tuch_vision
         from tuch_vision.vision.ocr import available_backends
@@ -153,8 +154,9 @@ def audit(args):
     info = doctor()
     if not info["core_ready"]:
         raise RuntimeError("core 0.2.1 unavailable; run doctor")
-    if args.ocr and not info["ocr_backends"]:
-        raise RuntimeError("OCR requested but no local backend detected")
+    if args.ocr and (not info["native_ocr"]["available"] or args.ocr_lang not in info["native_ocr"]["languages"]):
+        raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
+    ocr_counts = None
     if args.mode == "health":
         report, units = health_report(root)
         status = "completed"  # not a certification
@@ -174,7 +176,7 @@ def audit(args):
                     return ["Spectral integration disabled by skill adapter."]
 
             with tempfile.TemporaryDirectory(prefix="tuch-vision-") as work:
-                agent = LocalVision(do_ocr=args.ocr, use_phics=False, verbose=False,
+                agent = LocalVision(do_ocr=False, use_phics=False, verbose=False,
                                     work_dir=Path(work))
                 if args.mode == "figures" and source.is_file():
                     check_docx(source, figures=True)
@@ -187,13 +189,20 @@ def audit(args):
                     r = agent.audit_screens(source, recursive=False)
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
+                if args.ocr:
+                    rows = audit_units(r.units, args.ocr_lang)
+                    ocr_counts = {key: sum(row["status"] == key for row in rows)
+                                  for key in ("recognized", "empty", "failed", "missing_media")}
+                    report += ocr_markdown(rows, args.ocr_lang)
+                    if not rows or any(row["status"] != "recognized" for row in rows):
+                        status = "review"
     header = (f"<!-- TUCH-Vision Skill {VERSION}; core {CORE_VERSION}; mode {args.mode}; "
               f"OCR requested {args.ocr}; PhiCS disabled; spectral disabled -->\n\n")
     # Exclusive creation: no overwrite, even if another process creates the file first.
     with out.open("x", encoding="utf-8") as stream:
         stream.write(header + report)
     return {"status": status, "units": units, "report": str(out),
-            "ocr_requested": args.ocr, "phics": "not_executed", "spectral": "not_executed"}
+            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "phics": "not_executed", "spectral": "not_executed"}
 
 
 def main(argv=None):
@@ -208,6 +217,7 @@ def main(argv=None):
             p.add_argument("--input", required=True)
         if mode in ("figures", "screens"):
             p.add_argument("--ocr", action="store_true")
+            p.add_argument("--ocr-lang", default="eng")
         else:
             p.set_defaults(ocr=False)
         if mode == "toc":
