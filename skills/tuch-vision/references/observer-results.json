@@ -1,0 +1,2446 @@
+{
+  "n": 42,
+  "seed": 704,
+  "backend": "tesseract 5.5.0",
+  "policy_sha256": "3ae40689fa32075d5fe72f90325f6c0b76b08c1fc73b4726d3ab9172ad38f7e7",
+  "summary": {
+    "base": {
+      "cer": 0.23666346880632594,
+      "wer": 0.32857142857142857,
+      "exact": 21,
+      "mean_s": 0.09412093211905076
+    },
+    "v06": {
+      "cer": 0.17840911293292244,
+      "wer": 0.24285714285714283,
+      "exact": 28,
+      "mean_s": 0.2963445190000043
+    },
+    "v07": {
+      "cer": 0.17840911293292244,
+      "wer": 0.24285714285714283,
+      "exact": 28,
+      "mean_s": 0.32593057128569636
+    }
+  },
+  "review_matrix": {
+    "error_flagged": 12,
+    "error_unflagged": 2,
+    "correct_flagged": 3,
+    "correct_unflagged": 25
+  },
+  "comparison": {
+    "base": {
+      "improved": 10,
+      "equal": 32,
+      "worse": 0
+    },
+    "v06": {
+      "improved": 0,
+      "equal": 42,
+      "worse": 0
+    }
+  },
+  "mean_calls_v06": 2.642857142857143,
+  "mean_calls_v07": 3.0,
+  "max_calls_v07": 4,
+  "numeric_alerts": 2,
+  "rows": [
+    {
+      "id": "observer-normal-0",
+      "family": "normal",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 91609\nNet 382.82 USD",
+      "base": "Invoice 91609\nNet 382.82 USD",
+      "v06": "Invoice 91609\nNet 382.82 USD",
+      "v07": "Invoice 91609\nNet 382.82 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.556301125,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.37916,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.14921975900006146,
+        "v06": 0.16693660999999338,
+        "v07": 0.2583280179999292
+      }
+    },
+    {
+      "id": "observer-normal-1",
+      "family": "normal",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 49983\nNet 852.59 USD",
+      "base": "Invoice 49983\nNet 852.59 USD",
+      "v06": "Invoice 49983\nNet 852.59 USD",
+      "v07": "Invoice 49983\nNet 852.59 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.487903625,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.26313933333334,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.10560096400013208,
+        "v06": 0.15634757699990587,
+        "v07": 0.22410631200000353
+      }
+    },
+    {
+      "id": "observer-normal-2",
+      "family": "normal",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 65076\nNet 911.30 USD",
+      "base": "Invoice 65076\nNet 911.30 USD",
+      "v06": "Invoice 65076\nNet 911.30 USD",
+      "v07": "Invoice 65076\nNet 911.30 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.6487775,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.11540375,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.1252614799998355,
+        "v06": 0.1054731939998419,
+        "v07": 0.22991701700016165
+      }
+    },
+    {
+      "id": "observer-normal-3",
+      "family": "normal",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 52466\nNet 449.56 USD",
+      "base": "Invoice 52466\nNet 449.56 USD",
+      "v06": "Invoice 52466\nNet 449.56 USD",
+      "v07": "Invoice 52466\nNet 449.56 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.24309779166667,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 95.12099849999998,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.10020899299979646,
+        "v06": 0.11569378900003358,
+        "v07": 0.2596679029998086
+      }
+    },
+    {
+      "id": "observer-normal-4",
+      "family": "normal",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 33223\nNet 169.56 USD",
+      "base": "Invoice 33223\nNet 169.56 USD",
+      "v06": "Invoice 33223\nNet 169.56 USD",
+      "v07": "Invoice 33223\nNet 169.56 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.53322833333334,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.17548162500002,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09825062999993861,
+        "v06": 0.12382574200000818,
+        "v07": 0.24743429900013325
+      }
+    },
+    {
+      "id": "observer-normal-5",
+      "family": "normal",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 13238\nNet 91.34 USD",
+      "base": "Invoice 13238\nNet 91.34 USD",
+      "v06": "Invoice 13238\nNet 91.34 USD",
+      "v07": "Invoice 13238\nNet 91.34 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.6537486521739,
+          "chars": 23
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.237315,
+          "chars": 23
+        }
+      ],
+      "seconds": {
+        "base": 0.08957478599995738,
+        "v06": 0.11352872299994488,
+        "v07": 0.24222562099998868
+      }
+    },
+    {
+      "id": "observer-skew-0",
+      "family": "skew",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 26086\nNet 673.99 USD",
+      "base": "Invoice 26086\nNet 673.99 Usp",
+      "v06": "Invoice 26086\nNet 673.99 Usp",
+      "v07": "Invoice 26086\nNet 673.99 Usp",
+      "metrics": {
+        "base": {
+          "cer": 0.07142857142857142,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.07142857142857142,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.07142857142857142,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 94.85090358333333,
+          "chars": 24
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 95.98911895833334,
+          "chars": 24
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.35721825000002,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 95.01328304166667,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09463600999993105,
+        "v06": 0.11220963899995695,
+        "v07": 0.42999541999984103
+      }
+    },
+    {
+      "id": "observer-skew-1",
+      "family": "skew",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 93017\nNet 403.56 USD",
+      "base": "Invoice 93017\nNet 403.56 usD",
+      "v06": "Invoice 93017\nNet 403.56 USD",
+      "v07": "Invoice 93017\nNet 403.56 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.07142857142857142,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "deskew_contrast_scale2",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 81.98519920833333,
+          "chars": 24
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 96.34720904166666,
+          "chars": 24
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.20410795833334,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 55.97605675,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.08596592100002454,
+        "v06": 0.462389764000136,
+        "v07": 0.46102490799989937
+      }
+    },
+    {
+      "id": "observer-skew-2",
+      "family": "skew",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 41624\nNet 212.53 USD",
+      "base": "i 4\n0212.53 Yes",
+      "v06": "i 4\nNet 212 59 Usp",
+      "v07": "i 4\nNet 212 59 Usp",
+      "metrics": {
+        "base": {
+          "cer": 0.6071428571428571,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.5,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.5,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement",
+        "numeric_disagreement",
+        "text_disagreement"
+      ],
+      "support": 1,
+      "action": "contrast_sharp",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 26.94796925,
+          "chars": 12
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 71.5870985625,
+          "chars": 16
+        },
+        {
+          "action": "deskew",
+          "confidence": 72.42978,
+          "chars": 16
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 81.01090746153847,
+          "chars": 13
+        }
+      ],
+      "seconds": {
+        "base": 0.10113609800009726,
+        "v06": 0.445522598000025,
+        "v07": 0.46493583799997396
+      }
+    },
+    {
+      "id": "observer-skew-3",
+      "family": "skew",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 64252\nNet 361.87 USD",
+      "base": "ypvoic\u00ae gars?\nor 30187 use",
+      "v06": "Invoice 64252\nNet 361.87 USD",
+      "v07": "Invoice 64252\nNet 361.87 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.5714285714285714,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "deskew",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 33.19973054545454,
+          "chars": 22
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 96.41855912499999,
+          "chars": 24
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.65704691666666,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 27.58631895,
+          "chars": 20
+        }
+      ],
+      "seconds": {
+        "base": 0.09948174400005882,
+        "v06": 0.502133855000011,
+        "v07": 0.5051769560000139
+      }
+    },
+    {
+      "id": "observer-skew-4",
+      "family": "skew",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 68246\nNet 943.96 USD",
+      "base": "tO, 96 Usp",
+      "v06": "tO, 96 Usp",
+      "v07": "tO, 96 Usp",
+      "metrics": {
+        "base": {
+          "cer": 0.8214285714285714,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.8214285714285714,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.8214285714285714,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement",
+        "numeric_disagreement",
+        "text_disagreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 67.819439875,
+          "chars": 8
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 73.43318199999999,
+          "chars": 9
+        },
+        {
+          "action": "deskew",
+          "confidence": 68.74089299999999,
+          "chars": 9
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 22.342676666666666,
+          "chars": 3
+        }
+      ],
+      "seconds": {
+        "base": 0.08251098400000956,
+        "v06": 0.542160148999983,
+        "v07": 0.4320019469998897
+      }
+    },
+    {
+      "id": "observer-skew-5",
+      "family": "skew",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 76350\nNet 25.83 USD",
+      "base": "ww oyc\u00ae 1 om\nepee",
+      "v06": "Invoice 76350\nNet 25.83 USD",
+      "v07": "Invoice 76350\nNet 25.83 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.8148148148148148,
+          "wer": 1.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "deskew_contrast_scale2",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 27.434905461538463,
+          "chars": 13
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 96.33613339130434,
+          "chars": 23
+        },
+        {
+          "action": "deskew",
+          "confidence": 95.80068378260867,
+          "chars": 23
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 40.30196046153846,
+          "chars": 13
+        }
+      ],
+      "seconds": {
+        "base": 0.10592057799999566,
+        "v06": 0.506667292000202,
+        "v07": 0.4504577220000101
+      }
+    },
+    {
+      "id": "observer-faint-0",
+      "family": "faint",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 74760\nNet 383.57 USD",
+      "base": "Invoice 74760\nNet 383.57 USD",
+      "v06": "Invoice 74760\nNet 383.57 USD",
+      "v07": "Invoice 74760\nNet 383.57 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.34056300000002,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 95.32207475,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.08664272300006814,
+        "v06": 0.11128516100006891,
+        "v07": 0.21801559499999712
+      }
+    },
+    {
+      "id": "observer-faint-1",
+      "family": "faint",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 57104\nNet 166.42 USD",
+      "base": "Invoice 57104\nNet 166.42 USD",
+      "v06": "Invoice 57104\nNet 166.42 USD",
+      "v07": "Invoice 57104\nNet 166.42 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 94.98835316666668,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 94.96436575,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.08731312700001581,
+        "v06": 0.10595352700011063,
+        "v07": 0.18989888700002666
+      }
+    },
+    {
+      "id": "observer-faint-2",
+      "family": "faint",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 74021\nNet 658.47 USD",
+      "base": "Invoice 74021\nNet 658.47 USD",
+      "v06": "Invoice 74021\nNet 658.47 USD",
+      "v07": "Invoice 74021\nNet 658.47 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.44168375,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 95.530677875,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.0867172789999131,
+        "v06": 0.1038506940001298,
+        "v07": 0.19838412800004335
+      }
+    },
+    {
+      "id": "observer-faint-3",
+      "family": "faint",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 26584\nNet 854.89 USD",
+      "base": "Invoice 26584\nNet 854.89 USD",
+      "v06": "Invoice 26584\nNet 854.89 USD",
+      "v07": "Invoice 26584\nNet 854.89 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 95.33435354166666,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 96.41712258333332,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.0912977629998295,
+        "v06": 0.11139833800007182,
+        "v07": 0.21228678100010256
+      }
+    },
+    {
+      "id": "observer-faint-4",
+      "family": "faint",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 48438\nNet 20.96 USD",
+      "base": "Invoice 48438\nNet 20.96 USD",
+      "v06": "Invoice 48438\nNet 20.96 USD",
+      "v07": "Invoice 48438\nNet 20.96 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 27,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.51374308695651,
+          "chars": 23
+        },
+        {
+          "action": "contrast",
+          "confidence": 96.36457660869566,
+          "chars": 23
+        }
+      ],
+      "seconds": {
+        "base": 0.09132499300017116,
+        "v06": 0.10505607999994027,
+        "v07": 0.19508705700013707
+      }
+    },
+    {
+      "id": "observer-faint-5",
+      "family": "faint",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 65540\nNet 653.95 USD",
+      "base": "Invoice 65540\nNet 653.95 USD",
+      "v06": "Invoice 65540\nNet 653.95 USD",
+      "v07": "Invoice 65540\nNet 653.95 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 91.47207991666669,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 96.25540699999999,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09392137100007858,
+        "v06": 0.413237411999944,
+        "v07": 0.205855530000008
+      }
+    },
+    {
+      "id": "observer-tiny-0",
+      "family": "tiny",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 50914\nNet 602.79 USD",
+      "base": "Invoice Sood\nNet 60279 USD",
+      "v06": "Invoice 50914\nNet 602.79 USD",
+      "v07": "Invoice 50914\nNet 602.79 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.21428571428571427,
+          "wer": 0.4,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "contrast_scale2",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 45.67917518181819,
+          "chars": 22
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 87.75759308333333,
+          "chars": 24
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 19.542995727272725,
+          "chars": 22
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 75.37280359090909,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.11009463699997468,
+        "v06": 0.45230445299989697,
+        "v07": 0.424040444999946
+      }
+    },
+    {
+      "id": "observer-tiny-1",
+      "family": "tiny",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 64243\nNet 225.31 USD",
+      "base": "Invoice 64243,\nNet 22531 USD",
+      "v06": "Invoice 64243\nNet 225.31 USD",
+      "v07": "Invoice 64243\nNet 225.31 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.07142857142857142,
+          "wer": 0.4,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "contrast_scale2",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 50.86896058333334,
+          "chars": 24
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 96.50373558333332,
+          "chars": 24
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 31.81053980952381,
+          "chars": 21
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 90.895947625,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09202505700000074,
+        "v06": 0.3940098070002023,
+        "v07": 0.3800610659998256
+      }
+    },
+    {
+      "id": "observer-tiny-2",
+      "family": "tiny",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 91371\nNet 414.48 USD",
+      "base": "Invoice 91371\nNet 414.48 USD",
+      "v06": "Invoice 91371\nNet 414.48 USD",
+      "v07": "Invoice 91371\nNet 414.48 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 92.61466291666666,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 91.20302737500002,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09538853300000483,
+        "v06": 0.10065907500006688,
+        "v07": 0.19471571300005053
+      }
+    },
+    {
+      "id": "observer-tiny-3",
+      "family": "tiny",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 82079\nNet 707.97 USD",
+      "base": "Invoice 82079\nNet 707.97 USD",
+      "v06": "Invoice 82079\nNet 707.97 USD",
+      "v07": "Invoice 82079\nNet 707.97 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 92.79228895833334,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 90.54922258333333,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.08462083600011283,
+        "v06": 0.11624498900005165,
+        "v07": 0.19176669999978913
+      }
+    },
+    {
+      "id": "observer-tiny-4",
+      "family": "tiny",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 95606\nNet 390.36 USD",
+      "base": "Invoice 95606\nNet 390.36 USD",
+      "v06": "Invoice 95606\nNet 390.36 USD",
+      "v07": "Invoice 95606\nNet 390.36 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.089449375,
+          "chars": 24
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 96.01482375,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.0893755100000817,
+        "v06": 0.10883445900003608,
+        "v07": 0.23374722500011558
+      }
+    },
+    {
+      "id": "observer-tiny-5",
+      "family": "tiny",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 20437\nNet 908.33 USD",
+      "base": "Invoice 20437\nNet 908.33 USD",
+      "v06": "Invoice 20437\nNet 908.33 USD",
+      "v07": "Invoice 20437\nNet 908.33 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 94.618762,
+          "chars": 24
+        },
+        {
+          "action": "contrast",
+          "confidence": 95.64806320833334,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.1056936150000638,
+        "v06": 0.11547093700005462,
+        "v07": 0.23036811699989812
+      }
+    },
+    {
+      "id": "observer-blur-0",
+      "family": "blur",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 57229\nNet 225.76 USD",
+      "base": "Invoice 57229\nNet 225.76 USD",
+      "v06": "Invoice 57229\nNet 225.76 USD",
+      "v07": "Invoice 57229\nNet 225.76 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.61861508333332,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 96.20732520833333,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.09008027899994886,
+        "v06": 0.10506538399999954,
+        "v07": 0.226352173000123
+      }
+    },
+    {
+      "id": "observer-blur-1",
+      "family": "blur",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 14744\nNet 537.68 USD",
+      "base": "Invoice 14744\nNet 537.68 USD",
+      "v06": "Invoice 14744\nNet 537.68 USD",
+      "v07": "Invoice 14744\nNet 537.68 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.67709774999999,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 95.62760141666668,
+          "chars": 24
+        }
+      ],
+      "seconds": {
+        "base": 0.08748594700000467,
+        "v06": 0.10637552299999697,
+        "v07": 0.21239571000000979
+      }
+    },
+    {
+      "id": "observer-blur-2",
+      "family": "blur",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 25115\nNet 255.59 USD",
+      "base": "invoice 25115\nNet 255.59 USD",
+      "v06": "Invoice 25115\nNet 255.59 USD",
+      "v07": "Invoice 25115\nNet 255.59 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.03571428571428571,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "contrast_sharp",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 82.437620625,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 88.71553175000001,
+          "chars": 24
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 93.62367095833334,
+          "chars": 24
+        },
+        {
+          "action": "scale2",
+          "confidence": 0.0,
+          "chars": 0
+        }
+      ],
+      "seconds": {
+        "base": 0.08816402799993739,
+        "v06": 0.43173140299995794,
+        "v07": 0.42007690899981753
+      }
+    },
+    {
+      "id": "observer-blur-3",
+      "family": "blur",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 65590\nNet 291.95 USD",
+      "base": "levone 65590\nNet 291.95 USD",
+      "v06": "levone 65590\nNet 291.95 USD",
+      "v07": "levone 65590\nNet 291.95 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.14285714285714285,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.14285714285714285,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.14285714285714285,
+          "wer": 0.2,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 63.36869847826087,
+          "chars": 23
+        },
+        {
+          "action": "contrast",
+          "confidence": 59.12860229166666,
+          "chars": 24
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 41.88151763636363,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.10175499699994361,
+        "v06": 0.4091250339999988,
+        "v07": 0.382645526000033
+      }
+    },
+    {
+      "id": "observer-blur-4",
+      "family": "blur",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 20792\nNet 163.14 USD",
+      "base": "",
+      "v06": "",
+      "v07": "",
+      "metrics": {
+        "base": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "empty",
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 0,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "scale2",
+          "confidence": 0.0,
+          "chars": 0
+        }
+      ],
+      "seconds": {
+        "base": 0.07611442500001431,
+        "v06": 0.4462793769998825,
+        "v07": 0.40751267799987545
+      }
+    },
+    {
+      "id": "observer-blur-5",
+      "family": "blur",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 24450\nNet 513.45 USD",
+      "base": "",
+      "v06": "",
+      "v07": "",
+      "metrics": {
+        "base": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 1.0,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "empty",
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 0,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 0.0,
+          "chars": 0
+        }
+      ],
+      "seconds": {
+        "base": 0.08457443800011788,
+        "v06": 0.387855823000109,
+        "v07": 0.36897112399992693
+      }
+    },
+    {
+      "id": "observer-mixed-0",
+      "family": "mixed",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 55301\nNet 45.54 USD",
+      "base": "Invoice $5301\nNet 45.54 USD",
+      "v06": "Invoice $5301\nNet 45.54 USD",
+      "v07": "Invoice $5301\nNet 45.54 USD",
+      "metrics": {
+        "base": {
+          "cer": 0.037037037037037035,
+          "wer": 0.2,
+          "characters": 27,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.037037037037037035,
+          "wer": 0.2,
+          "characters": 27,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.037037037037037035,
+          "wer": 0.2,
+          "characters": 27,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 82.3073011304348,
+          "chars": 23
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 24.507675,
+          "chars": 1
+        },
+        {
+          "action": "deskew",
+          "confidence": 31.561729,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 85.46918243478261,
+          "chars": 23
+        }
+      ],
+      "seconds": {
+        "base": 0.08277852300011546,
+        "v06": 0.4175064010000824,
+        "v07": 0.46102254199990966
+      }
+    },
+    {
+      "id": "observer-mixed-1",
+      "family": "mixed",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 31493\nNet 561.13 USD",
+      "base": "Net 561.13 usp",
+      "v06": "Net 561.13 usp",
+      "v07": "Net 561.13 usp",
+      "metrics": {
+        "base": {
+          "cer": 0.6071428571428571,
+          "wer": 0.6,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.6071428571428571,
+          "wer": 0.6,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.6071428571428571,
+          "wer": 0.6,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 87.41350174999998,
+          "chars": 12
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 29.659225,
+          "chars": 4
+        },
+        {
+          "action": "deskew",
+          "confidence": 32.459877,
+          "chars": 2
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 86.26909450000001,
+          "chars": 12
+        }
+      ],
+      "seconds": {
+        "base": 0.08151406899992253,
+        "v06": 0.4753198819998943,
+        "v07": 0.42296317599993927
+      }
+    },
+    {
+      "id": "observer-mixed-2",
+      "family": "mixed",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 60736\nNet 544.63 USD",
+      "base": "aqvoice 0736\neta uso",
+      "v06": "invoice corse\net 544 gs use",
+      "v07": "invoice corse\net 544 gs use",
+      "metrics": {
+        "base": {
+          "cer": 0.5,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.4642857142857143,
+          "wer": 1.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.4642857142857143,
+          "wer": 1.2,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "contrast_sharp",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 32.54160511764706,
+          "chars": 17
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 29.129313333333332,
+          "chars": 3
+        },
+        {
+          "action": "deskew",
+          "confidence": 32.65200625,
+          "chars": 4
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 44.77968718181818,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.09092727300003389,
+        "v06": 0.49549895299992386,
+        "v07": 0.481428496000035
+      }
+    },
+    {
+      "id": "observer-mixed-3",
+      "family": "mixed",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 27876\nNet 95.42 USD",
+      "base": "\u2014< Usp",
+      "v06": "\u2014< Usp",
+      "v07": "\u2014< Usp",
+      "metrics": {
+        "base": {
+          "cer": 0.9259259259259259,
+          "wer": 1.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.9259259259259259,
+          "wer": 1.0,
+          "characters": 27,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.9259259259259259,
+          "wer": 1.0,
+          "characters": 27,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 36.4593684,
+          "chars": 5
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "contrast_otsu",
+          "confidence": 23.182823,
+          "chars": 6
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        }
+      ],
+      "seconds": {
+        "base": 0.09064560499996333,
+        "v06": 0.3851826259999598,
+        "v07": 0.39082032599981176
+      }
+    },
+    {
+      "id": "observer-mixed-4",
+      "family": "mixed",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Invoice 58967\nNet 987.15 USD",
+      "base": "vie? 5900\"\noe a",
+      "v06": "yon! ice 59961\net oo ve",
+      "v07": "yon! ice 59961\net oo ve",
+      "metrics": {
+        "base": {
+          "cer": 0.75,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.5714285714285714,
+          "wer": 1.2,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.5714285714285714,
+          "wer": 1.2,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "contrast_sharp",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 27.966288083333335,
+          "chars": 12
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "deskew",
+          "confidence": 0.0,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 43.74299344444445,
+          "chars": 18
+        }
+      ],
+      "seconds": {
+        "base": 0.09991251400015244,
+        "v06": 0.48174782999990384,
+        "v07": 0.46655285799988633
+      }
+    },
+    {
+      "id": "observer-mixed-5",
+      "family": "mixed",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Invoice 51332\nNet 972.89 USD",
+      "base": "Os Usp",
+      "v06": "Os Usp",
+      "v07": "Os Usp",
+      "metrics": {
+        "base": {
+          "cer": 0.9285714285714286,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.9285714285714286,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.9285714285714286,
+          "wer": 1.0,
+          "characters": 28,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "low_confidence",
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 55.02184460000001,
+          "chars": 5
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 0.0,
+          "chars": 0
+        },
+        {
+          "action": "deskew",
+          "confidence": 35.913788,
+          "chars": 1
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 58.3445204,
+          "chars": 5
+        }
+      ],
+      "seconds": {
+        "base": 0.09347640700002557,
+        "v06": 0.5428864519999479,
+        "v07": 0.47749271600014254
+      }
+    },
+    {
+      "id": "observer-numeric-0",
+      "family": "numeric",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Lot 226377\nTotal 144.32 kg",
+      "base": "Lot 226377\nTotal 144.32 kg",
+      "v06": "Lot 226377\nTotal 144.32 kg",
+      "v07": "Lot 226377\nTotal 144.32 kg",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 89.71006795454547,
+          "chars": 22
+        },
+        {
+          "action": "contrast_scale2",
+          "confidence": 96.31751904545455,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.08381388999987394,
+        "v06": 0.3821606639999118,
+        "v07": 0.19497023799999624
+      }
+    },
+    {
+      "id": "observer-numeric-1",
+      "family": "numeric",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Lot 805426\nTotal 503.15 kg",
+      "base": "Lot 805426\nTotal 503.15 kg",
+      "v06": "Lot 805426\nTotal 503.15 kg",
+      "v07": "Lot 805426\nTotal 503.15 kg",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 91.48672218181818,
+          "chars": 22
+        },
+        {
+          "action": "contrast",
+          "confidence": 92.34555527272728,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.08410370199999306,
+        "v06": 0.3974888309999187,
+        "v07": 0.1893997780000518
+      }
+    },
+    {
+      "id": "observer-numeric-2",
+      "family": "numeric",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Lot 440674\nTotal 772.46 kg",
+      "base": "Lot 440674\nTotal 772.46 k9",
+      "v06": "Lot 440674\nTotal 772.46 k9",
+      "v07": "Lot 440674\nTotal 772.46 k9",
+      "metrics": {
+        "base": {
+          "cer": 0.038461538461538464,
+          "wer": 0.2,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.038461538461538464,
+          "wer": 0.2,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.038461538461538464,
+          "wer": 0.2,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "original",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 88.5299444090909,
+          "chars": 22
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 94.05089040909091,
+          "chars": 22
+        },
+        {
+          "action": "deskew",
+          "confidence": 95.52576990909091,
+          "chars": 22
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 80.12512359090908,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.09385346199997002,
+        "v06": 0.44889445700005126,
+        "v07": 0.40973195200012924
+      }
+    },
+    {
+      "id": "observer-numeric-3",
+      "family": "numeric",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Lot 868404\nTotal 795.27 kg",
+      "base": "\u2014?\nTotal 795.27 kg",
+      "v06": "=\nTotal 795.27 kg",
+      "v07": "=\nTotal 795.27 kg",
+      "metrics": {
+        "base": {
+          "cer": 0.38461538461538464,
+          "wer": 0.4,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.38461538461538464,
+          "wer": 0.4,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.38461538461538464,
+          "wer": 0.4,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": true,
+      "reasons": [
+        "insufficient_exact_agreement"
+      ],
+      "support": 1,
+      "action": "deskew",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 74.670283,
+          "chars": 15
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 76.07541561111113,
+          "chars": 18
+        },
+        {
+          "action": "deskew",
+          "confidence": 85.90669185714286,
+          "chars": 14
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 82.3979378,
+          "chars": 15
+        }
+      ],
+      "seconds": {
+        "base": 0.09501758300007168,
+        "v06": 0.4252728400001615,
+        "v07": 0.4363603230001445
+      }
+    },
+    {
+      "id": "observer-numeric-4",
+      "family": "numeric",
+      "font": "LiberationSans-Regular.ttf",
+      "expected": "Lot 229184\nTotal 420.93 kg",
+      "base": "Lot 229184\nTotal 420.93 kg",
+      "v06": "Lot 229184\nTotal 420.93 kg",
+      "v07": "Lot 229184\nTotal 420.93 kg",
+      "metrics": {
+        "base": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "original",
+      "attempts_v06": 1,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 96.72104518181818,
+          "chars": 22
+        },
+        {
+          "action": "contrast_sharp_scale2",
+          "confidence": 95.6247820909091,
+          "chars": 22
+        }
+      ],
+      "seconds": {
+        "base": 0.0865460609998081,
+        "v06": 0.10176802000000862,
+        "v07": 0.21701572799997848
+      }
+    },
+    {
+      "id": "observer-numeric-5",
+      "family": "numeric",
+      "font": "LiberationSerif-Regular.ttf",
+      "expected": "Lot 844042\nTotal 490.19 kg",
+      "base": "sot 404?\nTos 490.19 88",
+      "v06": "Lot 844042\nTotal 490.19 kg",
+      "v07": "Lot 844042\nTotal 490.19 kg",
+      "metrics": {
+        "base": {
+          "cer": 0.34615384615384615,
+          "wer": 0.8,
+          "characters": 26,
+          "words": 5
+        },
+        "v06": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        },
+        "v07": {
+          "cer": 0.0,
+          "wer": 0.0,
+          "characters": 26,
+          "words": 5
+        }
+      },
+      "review": false,
+      "reasons": [],
+      "support": 2,
+      "action": "deskew_contrast_scale2",
+      "attempts_v06": 4,
+      "attempts": [
+        {
+          "action": "original",
+          "confidence": 51.99634838888889,
+          "chars": 18
+        },
+        {
+          "action": "deskew_contrast_scale2",
+          "confidence": 96.78733268181819,
+          "chars": 22
+        },
+        {
+          "action": "deskew",
+          "confidence": 96.29447927272727,
+          "chars": 22
+        },
+        {
+          "action": "contrast_sharp",
+          "confidence": 45.77429611111111,
+          "chars": 18
+        }
+      ],
+      "seconds": {
+        "base": 0.09013255500008199,
+        "v06": 0.41511643399985587,
+        "v07": 0.44387253599984433
+      }
+    }
+  ]
+}
