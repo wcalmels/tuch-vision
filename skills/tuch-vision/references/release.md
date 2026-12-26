@@ -1,22 +1,24 @@
-# TUCH-Vision Skill 0.4.0 — Community engineering candidate
+# TUCH-Vision Skill 0.5.0 — adaptive engineering candidate
 
-Core 0.2.1 unchanged; MIT skill, separated from any future proprietary modules.
+Core 0.2.1 remains unchanged (MIT). V0.4 features retained. New opt-in frozen
+selector with image-feature classification, seven candidate treatments, conservative
+promotion gate, independent synthetic holdout, temporary image processing,
+original fallback on empty/failure, treatment and policy digest traceability.
+No continual training on customer files; no reference text used at inference.
+English only, dark text on light background. Other languages bypass adaptive
+processing. This is a small discrete policy, not a deep learning model.
 
-New: native Tesseract OCR, language and dependency diagnostics, per-image OCR
-status, isolated installation plan with explicit apply, escaped printable HTML,
-reproducible OCR benchmark (ten synthetic examples), packaging script and tests.
-Core structural checks remain separate from native OCR. The benchmark compares
-recognized text against fixed ground truth by whitespace-normalized CER and WER;
-no superiority over Tesseract is claimed (TUCH uses Tesseract itself). No
-scientific, accessibility, or publication certification. No account or payment
-features. PhiCS and spectral scoring still disabled; require a trusted dependency
-and a dedicated validation of backend outputs (including failure paths).
+Calibrated treatment: contrast plus sharpening for feature group soft.
+All other groups retain original. The selector's low-contrast/blank group can
+include small text; tiny and normal had no calibration samples assigned.
+See adaptive-policy.json and adaptive-results.json for full evidence.
+24 holdout images: one improved, 23 tied, zero worsened; improvement concentrated
+in one previously empty OCR case. A single improvement is not a robustness proof.
+Policy deliberately held experimental despite gain; no auto-promotion.
+Synthesized repeated font and template limit generalization.
 
-Security: project path checks, symlink checks, size limits, new-file creation,
-no shell for native OCR, HTML escaping and CSP. Not a sandbox, no race-proof
-filesystem containment or parser security guarantee. Trusted data only.
-Install needs network and approval; no clean install validation on this host.
-Agent host compatibility and marketplace scanning are unverified.
-
-Distribution: archive contents have SKILL.md at root. A free community beta is
-recommended before Professional paid launch. No actual marketplace listing.
+Safety: original files unchanged, bounded transformed images and fixed OCR timeout,
+no shell, no external data transmission by adapter. Not a sandbox.
+No actual FlowCert or TADE engine executed; evidence-oriented methodology only.
+PhiCS and spectral remain disabled, installation/marketplace/agent execution
+and independent real document benchmarks pending. No paid listing.
