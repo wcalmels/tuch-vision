@@ -40,9 +40,14 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False, selector_shadow=False, insight_shadow=False, insight_budget=None):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False, selector_shadow=False, insight_shadow=False, insight_budget=None, supervisor_shadow=False, supervisor_budget=None):
     rows = []
-    if sum((recovery_shadow,selector_shadow,insight_shadow))>1:raise ValueError("choose only one recovery strategy")
+    if sum((recovery_shadow,selector_shadow,insight_shadow,supervisor_shadow))>1:raise ValueError("choose only one recovery strategy")
+    if supervisor_shadow:
+        from supervisor import supervise,load_policy
+        from selector import RouteCache
+        supervisor_policy=load_policy();supervisor_cache=RouteCache()
+        sup_budget=6 if supervisor_budget is None else supervisor_budget
     if insight_shadow:
         from insight import insight
         from selector import RouteCache
@@ -94,6 +99,11 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False, observ
                         details["recovery_shadow"]=insight(u.image_path,language,details,insight_cache,budget)
                     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
                         details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
+                if supervisor_shadow:
+                    try:
+                        details["recovery_shadow"]=supervise(u.image_path,language,details,supervisor_policy,supervisor_cache,sup_budget)
+                    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
+                        details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
             elif multipath:
                 details = multipath_recognize(u.image_path, language, mp_policy)
             elif adaptive:
@@ -141,6 +151,8 @@ def markdown(rows, language):
             lines += [f"  - Experimental recovery candidate: {c['status']}; {c['reason']}; extra attempts {c['extra_calls']}. Original preserved.", ""]
             if "cache_hits" in c:
                 lines += [f"  - Selector: {c['cache_hits']} exact-raster cache hits; {c['route_evaluations']} route evaluations.", ""]
+            if "choice" in c:
+                lines += [f"  - Context supervisor: selected {c['choice']}; {c['selection_reason']}; policy {c['policy_sha256']}.", ""]
             if "budget" in c:
                 lines += [f"  - Adaptive budget: {c['extra_calls']}/{c['budget']} extra OCR attempts. Risk-first exploration; full consensus required.", ""]
                 if c["reason"]=="budget_exhausted":lines += ["  - REVIEW REQUIRED: recovery budget exhausted; candidate not verified.", ""]
