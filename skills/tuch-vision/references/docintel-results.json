@@ -1,0 +1,373 @@
+{
+  "scope": "synthetic, labeled single-line fixtures; not real-world validation",
+  "ocr_environment": {
+    "available": true,
+    "languages": [
+      "eng",
+      "osd"
+    ],
+    "version": "tesseract 5.5.0"
+  },
+  "elapsed_seconds": 0.4731549149999523,
+  "documents": [
+    {
+      "id": "order",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 7,
+      "fields_matched": 7,
+      "outcome": "pass"
+    },
+    {
+      "id": "spanish",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 7,
+      "fields_matched": 7,
+      "outcome": "pass"
+    },
+    {
+      "id": "invoice",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 5,
+      "fields_matched": 5,
+      "outcome": "pass"
+    },
+    {
+      "id": "dispatch",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 3,
+      "fields_matched": 3,
+      "outcome": "pass"
+    },
+    {
+      "id": "badnet",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "net_arithmetic_mismatch",
+      "issues": [
+        "net_arithmetic_mismatch"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "badtotal",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "total_arithmetic_mismatch",
+      "issues": [
+        "total_arithmetic_mismatch"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "duplicate",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "duplicate:quantity",
+      "issues": [
+        "duplicate:quantity",
+        "missing:quantity"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "grouping",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "invalid:net",
+      "issues": [
+        "invalid:net",
+        "missing:net"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "missing",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "missing:net",
+      "issues": [
+        "missing:net"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "unknown",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "unknown_type",
+      "issues": [
+        "unknown_type"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "contract",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "report",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "invaliddate",
+      "format": "text",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "invalid:date",
+      "issues": [
+        "invalid:date",
+        "missing:date"
+      ],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "currency",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "wrongref",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "pdf_en",
+      "format": "pdf",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 7,
+      "fields_matched": 7,
+      "outcome": "pass"
+    },
+    {
+      "id": "pdf_es",
+      "format": "pdf",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 7,
+      "fields_matched": 7,
+      "outcome": "pass"
+    },
+    {
+      "id": "ocr_en",
+      "format": "ocr",
+      "expected": "checks_passed",
+      "actual": "review",
+      "expected_issue": null,
+      "issues": [
+        "missing:net",
+        "missing:unit",
+        "unrecognized_line"
+      ],
+      "fields_expected": 7,
+      "fields_matched": 5,
+      "outcome": "fail"
+    },
+    {
+      "id": "ocr_degraded",
+      "format": "ocr_degraded",
+      "expected": "checks_passed",
+      "actual": "review",
+      "expected_issue": null,
+      "issues": [
+        "missing:net",
+        "missing:unit",
+        "unrecognized_line"
+      ],
+      "fields_expected": 7,
+      "fields_matched": 5,
+      "outcome": "fail"
+    },
+    {
+      "id": "ocr_es",
+      "format": "ocr",
+      "expected": "checks_passed",
+      "actual": "blocked",
+      "expected_issue": null,
+      "issues": [
+        "extraction_unavailable"
+      ],
+      "fields_expected": 7,
+      "fields_matched": 0,
+      "outcome": "blocked"
+    },
+    {
+      "id": "order2",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "order3",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "order4",
+      "format": "text",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "fields_expected": 0,
+      "fields_matched": 0,
+      "outcome": "pass"
+    }
+  ],
+  "links": [
+    {
+      "id": "order:invoice",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "outcome": "pass",
+      "issues": []
+    },
+    {
+      "id": "order:dispatch",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "outcome": "pass",
+      "issues": []
+    },
+    {
+      "id": "order2:currency",
+      "expected": "review",
+      "actual": "review",
+      "outcome": "pass",
+      "issues": [
+        "currency_mismatch"
+      ]
+    },
+    {
+      "id": "order3:wrongref",
+      "expected": "review",
+      "actual": "review",
+      "outcome": "pass",
+      "issues": [
+        "order_reference_mismatch"
+      ]
+    },
+    {
+      "id": "order4:badtotal",
+      "expected": "review",
+      "actual": "review",
+      "outcome": "pass",
+      "issues": [
+        "unresolved_document"
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 25,
+    "fail": 2,
+    "blocked": 1
+  },
+  "production_authorized": false,
+  "engine_checks": {
+    "flowcert": {
+      "status": "executed",
+      "scope": "canonical_digest_crosscheck",
+      "digest": "1287fbcafd6f949b8090553bee43a41ee471c372cb1fbf8d606b8b676f56cbad",
+      "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+      "scientific_certification": false
+    },
+    "tade": {
+      "status": "executed",
+      "scope": "candidate_metadata_gate",
+      "candidate": {
+        "id": "vision-review-docintel",
+        "dependencies": [],
+        "domain": "Local document audit; human-reviewed candidate only",
+        "tests": [
+          "independent_ground_truth",
+          "held_out_regression"
+        ],
+        "status": "CANDIDATE",
+        "production_authorized": false
+      },
+      "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+      "automatic_learning": false
+    },
+    "phics": {
+      "status": "not_applicable",
+      "reason": "no_validated_commercial_baseline"
+    }
+  }
+}
