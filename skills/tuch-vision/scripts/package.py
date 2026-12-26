@@ -8,7 +8,7 @@ parser.add_argument("output", type=Path)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 names = ["SKILL.md", "LICENSE", "scripts/audit.py", "scripts/ocr_local.py", "scripts/render_report.py",
-         "scripts/bootstrap.py", "scripts/benchmark_ocr.py", "references/ocr-benchmark.json", "references/usage.md",
+         "scripts/bootstrap.py", "scripts/benchmark_ocr.py", "scripts/adaptive.py", "scripts/benchmark_adaptive.py", "references/adaptive-policy.json", "references/adaptive-results.json", "references/ocr-benchmark.json", "references/usage.md",
          "references/release.md", "references/validation.md"]
 with ZipFile(args.output, "x") as archive:
     for name in names:
