@@ -3,7 +3,7 @@ name: tuch-vision
 description: Audit user-authorized manuscript DOCX files, figures, screenshot folders, tables of contents and editorial progress using the local TUCH-Vision engine. Use for document and visual quality assurance, not for generating images or certifying scientific truth.
 metadata:
   author: Walter Calmels / TUCH Systems
-  version: "0.7.0"
+  version: "0.8.0"
   core: "0.2.1"
 compatibility: Python 3.11+ with TUCH-Vision core 0.2.1 installed in the same interpreter. Optional local native Tesseract executable and language data.
 license: MIT
@@ -16,7 +16,7 @@ license: MIT
 3. Run `python scripts/audit.py doctor` using the skill's absolute script path (not the manuscript directory). If core is missing, show the dry-run plan from scripts/bootstrap.py (see usage); obtain explicit approval before using --apply. Do not auto-install, download models or request API keys.
 4. Select one supported command. Specify `--project`, `--input` (except health), and a new `--out` Markdown file, all inside the project. Default image mode is structural only; use `--ocr --ocr-lang eng` only when requested and native Tesseract plus that language are available. Native transcription is a separate report section, not the core OCR-caption alignment check. Optional experimental --adaptive applies a frozen English-only preprocessing selector; explain that the policy was calibrated and evaluated on synthetic images and may worsen real inputs. Never promise improved recognition. Optional experimental --multipath uses at most four Tesseract TSV calls per image and fixed confidence/coverage gates; do not combine it with --adaptive. Confidence is not a calibrated probability. Optional --observer checks cross-route agreement, numerical disagreement, confidence and text divergence; never combine with --adaptive or --multipath. A REVIEW result requires human verification and even no-review triggers do not establish correctness. Different routes use the same OCR model, not independent witnesses. English-only candidate routing, other installed languages use native TSV without transforms.
 5. Read only the resulting report, summarize actual counts and warnings, and state missing or skipped checks. A completed audit is not necessarily a passing audit. A structural check does not establish OCR accuracy, visual understanding, scientific validity, accessibility or publication readiness.
-6. Health mode reports declared chapter progress and file presence only. It does not compute PhiCS. PhiCS and spectral integration are explicitly deferred in this adapter; do not infer or fabricate a score.
+6. Default health mode reports editorial progress only. Optional `--engines` invokes separately installed trusted local engines (see references/engines.md); obtain explicit approval before enabling or importing external code. FlowCert digest integrity is not scientific certification; TADE candidate metadata is not autonomous learning; PhiCS editorial signal scoring requires at least three approved chapter files and is uncalibrated. Never infer unavailable scores. Spectral integration remains disabled.
 7. To create a printable report, use scripts/render_report.py with the existing Markdown report as input and a new HTML output. Do not render input-derived HTML as executable content.
 8. Never overwrite an existing report. For DOCX repairs or TOC rebuilds, obtain approval and use the original core separately with a new output file; the skill itself is audit-only.
 
