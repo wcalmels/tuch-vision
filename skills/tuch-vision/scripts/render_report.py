@@ -45,7 +45,7 @@ def render(raw):
             "<title>TUCH-Vision | Audit report</title><style>"+CSS+"</style></head><body><main><header>"
             "<div class='brand'>TUCH SYSTEMS / VISION</div><h1>Document &amp; Visual Audit</h1>"
             "<p>Technical findings · local-first · not a certification</p></header>"
-            +"".join(out)+"<footer>TUCH-Vision Skill 0.5.0 · Verify all findings before use.</footer></main></body></html>")
+            +"".join(out)+"<footer>TUCH-Vision Skill 0.6.0 · Verify all findings before use.</footer></main></body></html>")
 
 
 def main():
