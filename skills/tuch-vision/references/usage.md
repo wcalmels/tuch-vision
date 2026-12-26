@@ -129,3 +129,5 @@ V0.10: `--recovery-shadow` requires `--observer --ocr`; unverified suggested tex
 V0.11 experimental `--selector-shadow` requires `--observer --ocr` and is mutually exclusive with `--recovery-shadow`. Original text remains unmodified. See selector.md.
 
 V0.12 experimental `--insight-shadow` requires `--observer --ocr`, exclusive of other recovery modes. Optional `--insight-budget` 0..6 (default 6); exhausted budget requires review. See insight.md.
+
+V0.13 experimental `--supervisor-shadow` requires `--observer --ocr`, exclusive of other recovery modes. `--supervisor-budget` 0..6 (default 6); bounded lower budgets may lose suggestions and require review on exhaustion. See supervisor.md.
