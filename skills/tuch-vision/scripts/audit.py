@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.10.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.11.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -161,6 +161,8 @@ def audit(args):
         raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
     if (args.adaptive or args.multipath or args.observer) and not args.ocr:
         raise ValueError("adaptive/multipath requires --ocr")
+    if getattr(args,"selector_shadow",False) and (not args.observer or getattr(args,"recovery_shadow",False)):
+        raise ValueError("--selector-shadow requires --observer and --ocr; not with --recovery-shadow")
     if getattr(args,"recovery_shadow",False) and not args.observer:
         raise ValueError("--recovery-shadow requires --observer and --ocr")
     if getattr(args,"coverage_shadow",False) and not args.observer:
@@ -211,7 +213,7 @@ def audit(args):
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
                 if args.ocr:
-                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False), recovery_shadow=getattr(args,"recovery_shadow",False))
+                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False), recovery_shadow=getattr(args,"recovery_shadow",False), selector_shadow=getattr(args,"selector_shadow",False))
                     if args.adaptive or args.multipath or args.observer:
                         if args.observer:
                             from observer import policy_digest
@@ -229,9 +231,11 @@ def audit(args):
                             treatment_counts[action] = treatment_counts.get(action,0)+1
                     ocr_counts = {key: sum(row["status"] == key for row in rows)
                                   for key in ("recognized", "empty", "failed", "missing_media")}
-                    if getattr(args,"recovery_shadow",False):
+                    if getattr(args,"recovery_shadow",False) or getattr(args,"selector_shadow",False):
                         recovered=[row["recovery_shadow"] for row in rows if "recovery_shadow" in row]
                         recovery_summary={"suggestions":sum(x["status"]=="suggested" for x in recovered), "extra_attempts":sum(x["extra_calls"] for x in recovered), "evaluated":len(recovered)}
+                        if getattr(args,"selector_shadow",False):
+                            recovery_summary.update({"selector":True,"cache_hits":sum(x.get("cache_hits",0) for x in recovered),"route_evaluations":sum(x.get("route_evaluations",0) for x in recovered),"pruned":sum(x["reason"]=="impossible_unique_insertion" for x in recovered)})
                         if recovery_summary["suggestions"] or any(x["status"]=="failed" for x in recovered):status="review"
                     report += ocr_markdown(rows, args.ocr_lang)
                     if not rows or any(row["status"] != "recognized" or row.get("review",False) for row in rows):
@@ -268,6 +272,7 @@ def main(argv=None):
             p.add_argument("--adaptive", action="store_true")
             p.add_argument("--multipath",action="store_true")
             p.add_argument("--observer",action="store_true")
+            p.add_argument("--selector-shadow",action="store_true",help="experimental efficient recovery with per-audit exact-raster cache")
             p.add_argument("--recovery-shadow",action="store_true",help="experimental recovery suggestions; preserve original and require review")
             p.add_argument("--coverage-shadow",action="store_true",help="experimental line-coverage diagnostic only; no policy changes")
         else:
