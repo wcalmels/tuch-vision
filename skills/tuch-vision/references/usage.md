@@ -119,3 +119,5 @@ synthetic evidence in observer-registry.json, no persistent customer memory.
 Español: el observador señala discrepancias y solicita revisión humana. No
 confirma exactitud aunque varias rutas coincidan. Los modelos siguen siendo
 correlacionados. No se ha validado español ni documentos reales.
+
+V0.8 optional local external engines: see [engines.md](engines.md). Explicitly approve trusted code execution before adding --engines.
