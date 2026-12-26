@@ -40,9 +40,14 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False, selector_shadow=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False, selector_shadow=False, insight_shadow=False, insight_budget=None):
     rows = []
-    if recovery_shadow and selector_shadow:raise ValueError("choose only one recovery strategy")
+    if sum((recovery_shadow,selector_shadow,insight_shadow))>1:raise ValueError("choose only one recovery strategy")
+    if insight_shadow:
+        from insight import insight
+        from selector import RouteCache
+        insight_cache=RouteCache()
+        budget=6 if insight_budget is None else insight_budget
     if selector_shadow:
         from selector import RouteCache, select
         cache=RouteCache()
@@ -82,6 +87,11 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False, observ
                 if selector_shadow:
                     try:
                         details["recovery_shadow"]=select(u.image_path,language,details,cache)
+                    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
+                        details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
+                if insight_shadow:
+                    try:
+                        details["recovery_shadow"]=insight(u.image_path,language,details,insight_cache,budget)
                     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
                         details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
             elif multipath:
@@ -131,6 +141,9 @@ def markdown(rows, language):
             lines += [f"  - Experimental recovery candidate: {c['status']}; {c['reason']}; extra attempts {c['extra_calls']}. Original preserved.", ""]
             if "cache_hits" in c:
                 lines += [f"  - Selector: {c['cache_hits']} exact-raster cache hits; {c['route_evaluations']} route evaluations.", ""]
+            if "budget" in c:
+                lines += [f"  - Adaptive budget: {c['extra_calls']}/{c['budget']} extra OCR attempts. Risk-first exploration; full consensus required.", ""]
+                if c["reason"]=="budget_exhausted":lines += ["  - REVIEW REQUIRED: recovery budget exhausted; candidate not verified.", ""]
             if c.get("suggested_text"):
                 lines += ["  - REVIEW REQUIRED: candidate transcription (unverified, never substituted):", ""]
                 lines += ["    " + line for line in c["suggested_text"].splitlines()] + [""]
