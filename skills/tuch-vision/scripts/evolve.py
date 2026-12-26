@@ -100,6 +100,9 @@ def evaluate(fonts):
 
 def check_result(result):
     e=result["evidence"]
+    if e.get("schema")=="vision-insight-evidence/1":
+        from benchmark_insight import check_result as check_insight
+        return check_insight(result)
     if e.get("schema")=="vision-selector-evidence/1":
         from benchmark_selector import check_result as check_selector
         return check_selector(result)
@@ -126,14 +129,18 @@ def check_result(result):
 
 def verify_registry(registry):
     if registry.get("schema")!="vision-strategy-registry/1":raise ValueError("schema mismatch")
-    previous=None;seen=set();eligible=set()
+    previous=None;seen=set();eligible=set();rejected={}
     for record in registry["records"]:
         data={k:v for k,v in record.items() if k!="record_sha256"}
         if data["previous_sha256"]!=previous or digest(data)!=record["record_sha256"]:raise ValueError("chain mismatch")
         if digest(data["result"]) in seen:raise ValueError("duplicate result")
         check_result(data["result"])
         evidence=data["result"]["evidence"]
-        if evidence.get("schema") in ("vision-recovery-evidence/1","vision-selector-evidence/1") and evidence["dependency"] not in eligible:raise ValueError("missing eligible predecessor")
+        if evidence.get("schema") in ("vision-recovery-evidence/1","vision-selector-evidence/1","vision-insight-evidence/1") and evidence["dependency"] not in eligible:raise ValueError("missing eligible predecessor")
+        if evidence.get("schema")=="vision-insight-evidence/1":
+            ref=evidence["negative_reference"]
+            if rejected.get(ref["record_sha256"])!=ref["candidate"]:raise ValueError("missing rejected reference")
+        if data["result"]["decision"]=="REJECTED_BY_GATE":rejected[record["record_sha256"]]=evidence["candidate"]
         if data["result"]["decision"]=="SYNTHETIC_GATE_PASS":eligible.add(evidence["candidate"])
         seen.add(digest(data["result"]));previous=record["record_sha256"]
     return previous
