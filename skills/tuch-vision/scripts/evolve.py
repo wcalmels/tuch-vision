@@ -100,6 +100,9 @@ def evaluate(fonts):
 
 def check_result(result):
     e=result["evidence"]
+    if e.get("schema")=="vision-recovery-evidence/1":
+        from benchmark_recovery import check_result as check_recovery
+        return check_recovery(result)
     if e["candidate"]!=CANDIDATE_ID or e["gate"]!=GATE or e["seeds"]!=SEEDS or e["production_authorized"] is not False or result["production_authorized"] is not False:
         raise ValueError("invalid result contract")
     if set(e["splits"])!=set(SEEDS):raise ValueError("split mismatch")
@@ -120,19 +123,25 @@ def check_result(result):
 
 def verify_registry(registry):
     if registry.get("schema")!="vision-strategy-registry/1":raise ValueError("schema mismatch")
-    previous=None;seen=set()
+    previous=None;seen=set();eligible=set()
     for record in registry["records"]:
         data={k:v for k,v in record.items() if k!="record_sha256"}
         if data["previous_sha256"]!=previous or digest(data)!=record["record_sha256"]:raise ValueError("chain mismatch")
         if digest(data["result"]) in seen:raise ValueError("duplicate result")
-        check_result(data["result"]);seen.add(digest(data["result"]));previous=record["record_sha256"]
+        check_result(data["result"])
+        evidence=data["result"]["evidence"]
+        if evidence.get("schema")=="vision-recovery-evidence/1" and evidence["dependency"] not in eligible:raise ValueError("missing eligible predecessor")
+        if data["result"]["decision"]=="SYNTHETIC_GATE_PASS":eligible.add(evidence["candidate"])
+        seen.add(digest(data["result"]));previous=record["record_sha256"]
     return previous
 
 def append(registry,result):
     previous=verify_registry(registry);check_result(result)
     if any(digest(r["result"])==digest(result) for r in registry["records"]):raise ValueError("duplicate result")
     data={"previous_sha256":previous,"result":result}
-    return {"schema":registry["schema"],"records":registry["records"]+[data|{"record_sha256":digest(data)}]}
+    output={"schema":registry["schema"],"records":registry["records"]+[data|{"record_sha256":digest(data)}]}
+    verify_registry(output)
+    return output
 
 def blank():return {"schema":"vision-strategy-registry/1","records":[]}
 
