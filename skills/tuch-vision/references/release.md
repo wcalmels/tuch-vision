@@ -1,24 +1,22 @@
-# TUCH-Vision Skill 0.3.0 — Community candidate
+# TUCH-Vision Skill 0.4.0 — Community engineering candidate
 
-Independent portable adapter for TUCH-Vision 0.2.1. The existing MIT core and
-public API remain unchanged. This skill is also MIT; no proprietary code is
-included. Paid extensions should live in a separate controlled repository with
-explicit licensing.
+Core 0.2.1 unchanged; MIT skill, separated from any future proprietary modules.
 
-Scope: figure checks, screenshot checks, DOCX TOC audits, declared editorial
-progress, dependency diagnostics. Source documents are not edited; reports
-are newly created. Extracted DOCX media use a temporary directory. OCR is opt-in.
-PhiCS and spectral integration are disabled by design pending trusted deployment
-and end-to-end tests. Visual and manuscript checks are heuristic.
+New: native Tesseract OCR, language and dependency diagnostics, per-image OCR
+status, isolated installation plan with explicit apply, escaped printable HTML,
+reproducible OCR benchmark (ten synthetic examples), packaging script and tests.
+Core structural checks remain separate from native OCR. The benchmark compares
+recognized text against fixed ground truth by whitespace-normalized CER and WER;
+no superiority over Tesseract is claimed (TUCH uses Tesseract itself). No
+scientific, accessibility, or publication certification. No account or payment
+features. PhiCS and spectral scoring still disabled; require a trusted dependency
+and a dedicated validation of backend outputs (including failure paths).
 
-Safety: path containment and symlink checks, conservative byte/pixel/count
-limits, exclusive output creation; not a security sandbox, no race-proof
-filesystem protection, no assurance against parser or dependency vulnerabilities.
-Use trusted data and a dedicated environment. No handling of PDFs, cloud
-accounts, payments, or subscriptions. No automatic publication.
+Security: project path checks, symlink checks, size limits, new-file creation,
+no shell for native OCR, HTML escaping and CSP. Not a sandbox, no race-proof
+filesystem containment or parser security guarantee. Trusted data only.
+Install needs network and approval; no clean install validation on this host.
+Agent host compatibility and marketplace scanning are unverified.
 
-Distribution: zip the contents of this skill folder (SKILL.md at ZIP root).
-Marketplace acceptance and target-agent execution require separate verification.
-Suggested listing: TUCH Vision — Manuscript & Screenshot Audit.
-Audience: authors, researchers, editorial and software QA teams.
-Proposed price: free for community beta; future paid features subject to validation.
+Distribution: archive contents have SKILL.md at root. A free community beta is
+recommended before Professional paid launch. No actual marketplace listing.
