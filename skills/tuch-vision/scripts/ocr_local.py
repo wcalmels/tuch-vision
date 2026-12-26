@@ -40,7 +40,7 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False):
     rows = []
     policy = None
     if adaptive:
@@ -69,6 +69,12 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False, observ
                         details["coverage_shadow"]=coverage(u.image_path,details["text"])
                     except (ValueError,RuntimeError,OSError):
                         details["coverage_shadow"]={"status":"failed","reason":"candidate_evaluation_failed"}
+                if recovery_shadow:
+                    from recovery import recover
+                    try:
+                        details["recovery_shadow"]=recover(u.image_path,language,details)
+                    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
+                        details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
             elif multipath:
                 details = multipath_recognize(u.image_path, language, mp_policy)
             elif adaptive:
@@ -111,6 +117,12 @@ def markdown(rows, language):
                 lines += [f"  - Experimental coverage shadow: {c['ink_bands']} ink bands; {c['ocr_lines']} OCR lines; candidate suggests review: {c['suggest_review']}. Not part of baseline decision.", ""]
             else:
                 lines += [f"  - Experimental coverage shadow: {c['status']}; {c['reason']}.", ""]
+        if "recovery_shadow" in row:
+            c=row["recovery_shadow"]
+            lines += [f"  - Experimental recovery candidate: {c['status']}; {c['reason']}; extra attempts {c['extra_calls']}. Original preserved.", ""]
+            if c.get("suggested_text"):
+                lines += ["  - REVIEW REQUIRED: candidate transcription (unverified, never substituted):", ""]
+                lines += ["    " + line for line in c["suggested_text"].splitlines()] + [""]
         if row["text"]:
             lines += ["    " + line for line in row["text"].splitlines()] + [""]
     return "\n".join(lines)
