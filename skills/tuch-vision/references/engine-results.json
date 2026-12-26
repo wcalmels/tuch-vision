@@ -1,0 +1,278 @@
+{
+  "version": "0.8.0",
+  "scope": "synthetic integration; real external modules; no accuracy calibration",
+  "tests": [
+    {
+      "case": "four chapters; three approved and one incomplete",
+      "pass": true,
+      "results": {
+        "phics": {
+          "status": "executed",
+          "scope": "experimental_editorial_signals",
+          "baseline_count": 3,
+          "baselines": {
+            "fill_ratio": 1.0,
+            "approval": 1.0,
+            "expansion_ok": 1.0,
+            "promises_ok": 1.0,
+            "file_ready": 1.0
+          },
+          "rows": [
+            {
+              "index": 1,
+              "scores": [
+                {
+                  "channel": "fill_ratio",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "approval",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "expansion_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "promises_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "file_ready",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                }
+              ],
+              "review": false
+            },
+            {
+              "index": 2,
+              "scores": [
+                {
+                  "channel": "fill_ratio",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "approval",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "expansion_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "promises_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "file_ready",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                }
+              ],
+              "review": false
+            },
+            {
+              "index": 3,
+              "scores": [
+                {
+                  "channel": "fill_ratio",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "approval",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "expansion_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "promises_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "file_ready",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                }
+              ],
+              "review": false
+            },
+            {
+              "index": 4,
+              "scores": [
+                {
+                  "channel": "fill_ratio",
+                  "fidelity": 0.9701,
+                  "anomaly": 0.0,
+                  "review": true
+                },
+                {
+                  "channel": "approval",
+                  "fidelity": 0.99048,
+                  "anomaly": 0.0,
+                  "review": true
+                },
+                {
+                  "channel": "expansion_ok",
+                  "fidelity": 0.95352,
+                  "anomaly": 0.0,
+                  "review": true
+                },
+                {
+                  "channel": "promises_ok",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                },
+                {
+                  "channel": "file_ready",
+                  "fidelity": 1.0,
+                  "anomaly": 0.0,
+                  "review": false
+                }
+              ],
+              "review": true
+            }
+          ],
+          "review_count": 1,
+          "module_sha256": "1ed7694200fab3932e8d963f32900f8ce491da1f8d58ff196707863ddba6a73c",
+          "calibrated": false
+        },
+        "tade": {
+          "status": "executed",
+          "scope": "candidate_metadata_gate",
+          "candidate": {
+            "id": "vision-review-health",
+            "dependencies": [],
+            "domain": "Local document audit; human-reviewed candidate only",
+            "tests": [
+              "independent_ground_truth",
+              "held_out_regression"
+            ],
+            "status": "CANDIDATE",
+            "production_authorized": false
+          },
+          "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+          "automatic_learning": false
+        },
+        "flowcert": {
+          "status": "executed",
+          "scope": "canonical_digest_crosscheck",
+          "digest": "d29bcda7a10ca3c68b215210f0147c43d05a44be16258fdeb0f67892b9dca2b3",
+          "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+          "scientific_certification": false
+        }
+      }
+    },
+    {
+      "case": "repeat: identical engine evidence and digest",
+      "pass": true
+    },
+    {
+      "case": "tampered unit count changes digest",
+      "pass": true
+    },
+    {
+      "case": "two approved units: no invented PhiCS score",
+      "pass": true,
+      "results": {
+        "phics": {
+          "status": "not_applicable",
+          "reason": "minimum_three_approved_files"
+        },
+        "tade": {
+          "status": "executed",
+          "scope": "candidate_metadata_gate",
+          "candidate": {
+            "id": "vision-review-health",
+            "dependencies": [],
+            "domain": "Local document audit; human-reviewed candidate only",
+            "tests": [
+              "independent_ground_truth",
+              "held_out_regression"
+            ],
+            "status": "CANDIDATE",
+            "production_authorized": false
+          },
+          "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+          "automatic_learning": false
+        },
+        "flowcert": {
+          "status": "executed",
+          "scope": "canonical_digest_crosscheck",
+          "digest": "0fbc8112c5dfe175d80e859dbaf437b5bc2f91ddf78e1fd5a425409ce2b5ebf6",
+          "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+          "scientific_certification": false
+        }
+      }
+    },
+    {
+      "case": "default mode does not invoke external engines",
+      "pass": true
+    },
+    {
+      "case": "OCR audit exports aggregate evidence; PhiCS not applied",
+      "pass": true,
+      "results": {
+        "phics": {
+          "status": "not_applicable",
+          "reason": "no_editorial_baseline"
+        },
+        "tade": {
+          "status": "executed",
+          "scope": "candidate_metadata_gate",
+          "candidate": {
+            "id": "vision-review-screens",
+            "dependencies": [],
+            "domain": "Local document audit; human-reviewed candidate only",
+            "tests": [
+              "independent_ground_truth",
+              "held_out_regression"
+            ],
+            "status": "CANDIDATE",
+            "production_authorized": false
+          },
+          "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+          "automatic_learning": false
+        },
+        "flowcert": {
+          "status": "executed",
+          "scope": "canonical_digest_crosscheck",
+          "digest": "2aa5cb6d46501806e8e2b4de3ca4b975fd6d8340b3523435e1d353331942f74f",
+          "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+          "scientific_certification": false
+        }
+      }
+    }
+  ],
+  "passed": 6
+}
