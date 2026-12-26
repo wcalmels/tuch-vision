@@ -8,7 +8,7 @@ parser.add_argument("output", type=Path)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 names = ["SKILL.md", "LICENSE", "scripts/audit.py", "scripts/ocr_local.py", "scripts/render_report.py",
-         "scripts/bootstrap.py", "scripts/engines.py", "scripts/benchmark_engines.py", "references/engines.md", "references/engine-results.json", "scripts/benchmark_ocr.py", "scripts/adaptive.py", "scripts/multipath.py","scripts/observer.py","scripts/benchmark_observer.py","references/observer-policy.json","references/observer-results.json","references/observer-registry.json", "scripts/benchmark_multipath.py", "references/multipath-policy.json", "references/multipath-results.json", "scripts/benchmark_adaptive.py", "references/adaptive-policy.json", "references/adaptive-results.json", "references/ocr-benchmark.json", "references/usage.md",
+         "scripts/bootstrap.py", "scripts/engines.py", "scripts/strategy.py", "scripts/evolve.py", "references/evolution.md", "references/strategy-registry.json", "scripts/benchmark_engines.py", "references/engines.md", "references/engine-results.json", "scripts/benchmark_ocr.py", "scripts/adaptive.py", "scripts/multipath.py","scripts/observer.py","scripts/benchmark_observer.py","references/observer-policy.json","references/observer-results.json","references/observer-registry.json", "scripts/benchmark_multipath.py", "references/multipath-policy.json", "references/multipath-results.json", "scripts/benchmark_adaptive.py", "references/adaptive-policy.json", "references/adaptive-results.json", "references/ocr-benchmark.json", "references/usage.md",
          "references/release.md", "references/validation.md"]
 with ZipFile(args.output, "x") as archive:
     for name in names:
