@@ -40,7 +40,7 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False):
     rows = []
     policy = None
     if adaptive:
@@ -50,6 +50,10 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False):
     if multipath:
         from multipath import multipath_recognize, load_policy as load_mp
         mp_policy=load_mp()
+    obs_policy=None
+    if observer:
+        from observer import observe, load_policy as load_obs
+        obs_policy=load_obs()
     for u in units:
         if u.kind != "image":
             continue
@@ -57,7 +61,9 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False):
             rows.append({"id": u.figure_id, "status": "missing_media", "text": ""})
             continue
         try:
-            if multipath:
+            if observer:
+                details = observe(u.image_path, language, obs_policy)
+            elif multipath:
                 details = multipath_recognize(u.image_path, language, mp_policy)
             elif adaptive:
                 details = adaptive_recognize(u.image_path, language, policy)
@@ -89,6 +95,10 @@ def markdown(rows, language):
                 else:
                     lines.append(f"  - {attempt['action']}: failed")
             lines.append("")
+        if "review" in row:
+            lines += [f"  - Observer: {'REVIEW REQUIRED' if row['review'] else 'no review trigger'}; exact route support {row['exact_support']}", ""]
+            if row["reasons"]:
+                lines += ["  - Reasons: " + ", ".join(row["reasons"]), ""]
         if row["text"]:
             lines += ["    " + line for line in row["text"].splitlines()] + [""]
     return "\n".join(lines)
