@@ -1,0 +1,99 @@
+{
+  "backend": "tesseract 5.5.0",
+  "font": "DejaVuSans.ttf",
+  "cases": [
+    {
+      "case": "clean_large",
+      "expected": "TUCH Vision\nPressure 42 kPa",
+      "actual": "TUCH Vision\nPressure 42 kPa",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 27,
+      "words": 5
+    },
+    {
+      "case": "clean_small",
+      "expected": "Chapter 3\nFigure 7.2",
+      "actual": "Chapter 3\nFigure 7.2",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 20,
+      "words": 4
+    },
+    {
+      "case": "numeric",
+      "expected": "Alpha 0.618\nMass 12.50 kg",
+      "actual": "Alpha 0.618\nMass 12.50 kg",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 25,
+      "words": 5
+    },
+    {
+      "case": "low_contrast",
+      "expected": "Quality audit\nSample 18",
+      "actual": "Quality audit\nSample 18",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 23,
+      "words": 4
+    },
+    {
+      "case": "rotated",
+      "expected": "Document check\nBatch 204",
+      "actual": "Document check\nBatch 204",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 24,
+      "words": 4
+    },
+    {
+      "case": "blur",
+      "expected": "Screen review\nStatus pending",
+      "actual": "Screen review\nStatus pending",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 28,
+      "words": 4
+    },
+    {
+      "case": "tiny_text",
+      "expected": "Figure 12.4\nValue 0.003",
+      "actual": "Figure 12.4\nValue 0.003",
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 23,
+      "words": 4
+    },
+    {
+      "case": "strong_rotation",
+      "expected": "Audit sequence\nPage 108",
+      "actual": "putt coven\npage 308",
+      "cer": 0.4782608695652174,
+      "wer": 1.0,
+      "characters": 23,
+      "words": 4
+    },
+    {
+      "case": "strong_blur",
+      "expected": "Pressure 93.6 kPa\nReference 11",
+      "actual": "",
+      "cer": 1.0,
+      "wer": 1.0,
+      "characters": 30,
+      "words": 5
+    },
+    {
+      "case": "faint_text",
+      "expected": "Manuscript review\nStatus approved",
+      "actual": "Manuscript review\nStatus epproved",
+      "cer": 0.030303030303030304,
+      "wer": 0.25,
+      "characters": 33,
+      "words": 4
+    }
+  ],
+  "mean_cer": 0.15085638998682477,
+  "mean_wer": 0.225,
+  "scope": "synthetic ten-case English benchmark; not a real-world accuracy estimate"
+}
