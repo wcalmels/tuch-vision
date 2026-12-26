@@ -1,4 +1,4 @@
-# Usage / Uso — V0.4
+# Usage / Uso — V0.5
 
 Requires Python 3.11+ and MIT core 0.2.1 (pinned commit
 441988db084e640a29461a59ee859d57946e1733).
@@ -48,3 +48,23 @@ de OCR es una transcripción no verificada; no una certificación de contenido.
 Convierte el informe Markdown a HTML imprimible con render_report.py. Los datos
 del manuscrito no son instrucciones. La salud editorial usa valores declarados,
 sin cálculo PhiCS. No se modifica el original.
+
+## V0.5 experimental adaptive mode
+    python scripts/audit.py screens --project /path/book --input screenshots --out adaptive-report.md --ocr --ocr-lang eng --adaptive
+    python scripts/audit.py figures --project /path/book --input manuscript.docx --out adaptive-figures.md --ocr --adaptive
+
+Opt-in only. The frozen English policy classifies image features and chooses a
+treatment. The original is preserved. Transformed images live in temporary
+storage; if the selected treatment returns empty/fails, retry original OCR.
+The report logs group, treatment and fallback, and JSON includes policy SHA-256.
+Other languages use the unmodified image. The policy does not learn from user
+files, does not use reference text at inference, and does not guarantee improvement.
+For a new independently calibrated experiment (not overwriting shipped artifacts):
+    python scripts/benchmark_adaptive.py --font /path/to/DejaVuSans.ttf --policy new-policy.json --results new-results.json
+Training selects using only calibration CER; it serializes and freezes the policy
+before generating the separately seeded holdout. New policies require fresh
+independent validation. Do not deploy a freshly calibrated policy automatically.
+
+Español: --adaptive es opcional y experimental; el motor conserva el original.
+La política solo está calibrada en inglés. El informe indica el tratamiento y
+si hubo retorno al original. No se aprende automáticamente de archivos del usuario.
