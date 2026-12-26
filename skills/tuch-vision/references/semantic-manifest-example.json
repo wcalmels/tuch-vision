@@ -1,0 +1,1 @@
+{"schema":"vision-semantic/1","documents":[{"id":"po","file":"order.txt","language":"eng"},{"id":"dispatch","file":"dispatch.txt","language":"eng"},{"id":"invoice","file":"invoice.pdf","language":"eng"}],"groups":[{"order":"po","children":["dispatch","invoice"],"closure":"open"}]}
