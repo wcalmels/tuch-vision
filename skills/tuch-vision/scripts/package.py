@@ -1,0 +1,19 @@
+"""Build a portable skill ZIP with SKILL.md at root."""
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+import argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("output", type=Path)
+args = parser.parse_args()
+root = Path(__file__).resolve().parents[1]
+names = ["SKILL.md", "LICENSE", "scripts/audit.py", "references/usage.md",
+         "references/release.md", "references/validation.md"]
+with ZipFile(args.output, "x") as archive:
+    for name in names:
+        info = ZipInfo(name, date_time=(2026, 12, 26, 0, 0, 0))
+        info.compress_type = ZIP_DEFLATED
+        archive.writestr(info, (root / name).read_bytes())
+with ZipFile(args.output) as archive:
+    assert archive.testzip() is None
+print(args.output)
