@@ -16,3 +16,6 @@ Mean calls 2.643 -> 3; max calls 4. Mean seconds 0.296 -> 0.326 on this run.
 No automatic promotion; correlated routes, synthetic-only, no Spanish or
 real-world validation. Baseline plain text vs TSV reconstructed text distinction.
 Actual FlowCert/TADE/PhiCS not executed. Classification CONDITIONAL.
+
+## V0.8.0 actual external-engine execution
+67/67 adapter tests (57 inherited + 10 new) and five original core smoke functions passed. Six synthetic integration checks using real engines passed. Four chapters, three approved reference files; 20 channel observations, 1 chapter marked review, 3 channel flags. Initial repeatability test failed due to PhiCS legacy NumPy RNG; explicit seed and restoration fixed it. Repeat matched all returned engine evidence and digest on this environment. The real FlowCert hash primitive matched the independent SHA-256 implementation; TADE RC2 accepted candidate metadata only (production_authorized=false). No real manuscript, OCR accuracy improvement, calibration, autonomous learning or scientific certification established. See engine-results.json.
