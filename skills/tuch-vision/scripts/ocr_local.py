@@ -40,12 +40,16 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False):
     rows = []
     policy = None
     if adaptive:
         from adaptive import adaptive_recognize, load_policy
         policy = load_policy()
+    mp_policy=None
+    if multipath:
+        from multipath import multipath_recognize, load_policy as load_mp
+        mp_policy=load_mp()
     for u in units:
         if u.kind != "image":
             continue
@@ -53,7 +57,9 @@ def audit_units(units, language: str, *, adaptive=False):
             rows.append({"id": u.figure_id, "status": "missing_media", "text": ""})
             continue
         try:
-            if adaptive:
+            if multipath:
+                details = multipath_recognize(u.image_path, language, mp_policy)
+            elif adaptive:
                 details = adaptive_recognize(u.image_path, language, policy)
             else:
                 details = {"text": recognize(u.image_path, language), "action":"original","fallback":False}
@@ -75,6 +81,14 @@ def markdown(rows, language):
         fallback = " (fallback to original)" if row.get("fallback") else ""
         group = row.get("group","not_classified")
         lines += [f"- {safe_id}: {row['status']} | treatment: {treatment}{fallback} | group: {group}", ""]
+        if "attempts" in row:
+            lines += ["  Confidence is a routing heuristic, not an accuracy estimate.", ""]
+            for attempt in row["attempts"]:
+                if "confidence" in attempt:
+                    lines.append(f"  - {attempt['action']}: confidence {attempt['confidence']:.1f}, characters {attempt['chars']}")
+                else:
+                    lines.append(f"  - {attempt['action']}: failed")
+            lines.append("")
         if row["text"]:
             lines += ["    " + line for line in row["text"].splitlines()] + [""]
     return "\n".join(lines)
