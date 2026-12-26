@@ -3,7 +3,7 @@ name: tuch-vision
 description: Audit user-authorized manuscript DOCX files, figures, screenshot folders, tables of contents and editorial progress using the local TUCH-Vision engine. Use for document and visual quality assurance, not for generating images or certifying scientific truth.
 metadata:
   author: Walter Calmels / TUCH Systems
-  version: "0.13.0"
+  version: "0.14.0"
   core: "0.2.1"
 compatibility: Python 3.11+ with TUCH-Vision core 0.2.1 installed in the same interpreter. Optional local native Tesseract executable and language data.
 license: MIT
@@ -32,3 +32,5 @@ Commercial scope and limits: [release notes](references/release.md).
 12. Optional `--insight-shadow --insight-budget 0..6` with `--observer --ocr` (mutually exclusive with other recovery modes) explores high-risk bands first, verifies only plausible full insertions, and abstains when budget is insufficient. Default six additional attempts. Budget exhaustion requires review. See [insight](references/insight.md).
 
 13. Optional `--supervisor-shadow --supervisor-budget 0..6` with `--observer --ocr` (exclusive of other recovery modes) uses a policy derived only from the preserved V0.12 historical trial. Unknown context falls back to V0.10; limited budgets use V0.12 budgeted abstention. Experimental suggestions remain separate and require review. See [supervisor](references/supervisor.md).
+
+14. Commercial pilot: use `python scripts/pilot.py doctor` to check English (eng) and Spanish (spa) native language availability, and `pilot.py run` only with operator-authorized images and independent text references. Missing language models are blockers; no fallback. Do not upload documents or treat synthetic results as commercial readiness. The pilot writes metrics only, not text. See [commercial pilot](references/commercial.md).
