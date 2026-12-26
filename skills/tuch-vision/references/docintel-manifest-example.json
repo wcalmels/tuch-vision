@@ -1,0 +1,1 @@
+{"schema":"vision-docintel/1","documents":[{"id":"po1","file":"order.txt","language":"eng"},{"id":"inv1","file":"invoice.pdf","language":"eng"}],"links":[{"order":"po1","document":"inv1","relation":"full_order"}]}
