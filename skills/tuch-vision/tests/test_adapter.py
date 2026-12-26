@@ -121,11 +121,8 @@ class AdapterTests(unittest.TestCase):
         code, data = self.run_mode("figures", "empty")
         self.assertEqual(code, 2)
 
-    def test_no_ocr_backend(self):
-        _, doctor = self.call("doctor")
-        if doctor["ocr_backends"]:
-            self.skipTest("OCR backend available")
-        code, data = self.run_mode("figures", "figures", extra=("--ocr",))
+    def test_unavailable_language(self):
+        code, data = self.run_mode("figures", "figures", extra=("--ocr", "--ocr-lang", "not_a_real_lang"))
         self.assertEqual(code, 2)
         self.assertFalse((self.root / "report.md").exists())
 
