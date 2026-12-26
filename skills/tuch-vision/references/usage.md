@@ -121,3 +121,5 @@ confirma exactitud aunque varias rutas coincidan. Los modelos siguen siendo
 correlacionados. No se ha validado español ni documentos reales.
 
 V0.8 optional local external engines: see [engines.md](engines.md). Explicitly approve trusted code execution before adding --engines.
+
+V0.9: optional experimental `--coverage-shadow` only with `--observer --ocr`. It never changes the baseline status. See evolution.md for the separate synthetic registry evaluator and verifier.
