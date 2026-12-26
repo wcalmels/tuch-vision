@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.8.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.9.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -161,6 +161,8 @@ def audit(args):
         raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
     if (args.adaptive or args.multipath or args.observer) and not args.ocr:
         raise ValueError("adaptive/multipath requires --ocr")
+    if getattr(args,"coverage_shadow",False) and not args.observer:
+        raise ValueError("--coverage-shadow requires --observer and --ocr")
     if sum((args.adaptive,args.multipath,args.observer))>1:
         raise ValueError("select only one adaptive mode")
     ocr_counts = None
@@ -206,7 +208,7 @@ def audit(args):
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
                 if args.ocr:
-                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer)
+                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False))
                     if args.adaptive or args.multipath or args.observer:
                         if args.observer:
                             from observer import policy_digest
@@ -259,6 +261,7 @@ def main(argv=None):
             p.add_argument("--adaptive", action="store_true")
             p.add_argument("--multipath",action="store_true")
             p.add_argument("--observer",action="store_true")
+            p.add_argument("--coverage-shadow",action="store_true",help="experimental line-coverage diagnostic only; no policy changes")
         else:
             p.set_defaults(ocr=False, adaptive=False, multipath=False,observer=False)
         if mode == "toc":
