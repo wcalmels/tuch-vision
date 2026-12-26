@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "policy_id": "TV07-OBS-01",
+  "max_calls": 4,
+  "early_agreement_confidence": 85,
+  "minimum_selected_confidence": 80,
+  "credible_confidence": 60,
+  "minimum_pair_similarity": 0.8,
+  "max_compare_chars": 4096,
+  "minimum_exact_support": 2,
+  "scope": "English route comparison; same OCR engine, correlated evidence"
+}
