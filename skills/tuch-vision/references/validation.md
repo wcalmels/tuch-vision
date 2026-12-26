@@ -1,20 +1,18 @@
-# FlowCert-style validation — 0.5.0
+# FlowCert-style validation — V0.6.0
 
-Core 0.2.1 (441988db084e640a29461a59ee859d57946e1733), Linux, Python 3.12.16,
-Tesseract 5.5.0 English, DejaVuSans.ttf. 34/34 adapter tests (23 inherited +
-11 new) passed, including adaptive end-to-end, policy hash, fallback, original
-preservation, other-language bypass and explicit activation.
-Five original core function checks re-run via direct harness, not pytest.
-
-Fixed calibration: 24 synthetic images, seven candidates, seed 501.
-Promotion gate: group n >= 3, mean absolute CER gain >= 0.02, no calibration
-case regresses > 0.10; blank retains original. Selected contrast_sharp for soft.
-Policy serialized before holdout (seed 502, 24 distinct texts/degradation configs).
-Frozen policy SHA256: c01564313e1298f6d9d63e05f6ec24a554af45ee9fd019b4f93b97b225339bf9.
-Holdout macro mean CER 21.855982% -> 17.843637% (18.3581% relative drop).
-Macro mean WER 37.5% -> 34.375%. 1 improved, 23 equal, 0 worse.
-Mean observed latency ~0.098s -> 0.118s, platform-specific.
-Only one case improved: empty original -> partly correct transcription.
-Policy is experimental; no evidence of general superiority. No retuning on holdout.
-Prior V0.4 benchmark retained separately (different dataset, not comparable directly).
-FlowCert-style evidence, not actual FlowCert runtime. CONDITIONAL classification.
+Core 0.2.1 commit 441988db084e640a29461a59ee859d57946e1733. Linux Python 3.12.16,
+Tesseract 5.5.0 English. 45/45 adapter tests passed (34 inherited + 11 new).
+Five core original test functions re-run direct harness (not pytest).
+Fixed policy hash bd12a95a8d80f4c6b710952c719e398ef12811faab13b82fb823b2e870edc091.
+36 synthetic cases, seed 603, DejaVuSerif and DejaVuSansMono fonts; distinct
+texts and parameters from V0.5. No policy optimization on this set.
+Macro CER: original 15.4200%; V0.5 14.7256%; V0.6 10.8965%.
+Macro WER: original 31.2963%; V0.5 28.9815%; V0.6 19.6296%.
+Vs original: 7 better, 29 equal, 0 worse. Vs V0.5: 5 better, 30 equal, 1 worse.
+Exact: 22/36 original, 22/36 V0.5, 25/36 V0.6. Mean attempts 2.25, max 4.
+Observed mean seconds: 0.106/0.123/0.280 (platform-specific, single run).
+Regression challenge-blur-5: confidence gate selected contrast_sharp_scale2;
+worse than V0.5 contrast_sharp. No retuning after evaluation.
+Mixed degradation unchanged, native TSV reconstruction differs from plain OCR;
+confidence not correctness. Real documents, Spanish, platform/agent tests and
+PhiCS not validated. Classification CONDITIONAL. FlowCert-style evidence only.
