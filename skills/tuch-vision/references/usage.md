@@ -123,3 +123,5 @@ correlacionados. No se ha validado español ni documentos reales.
 V0.8 optional local external engines: see [engines.md](engines.md). Explicitly approve trusted code execution before adding --engines.
 
 V0.9: optional experimental `--coverage-shadow` only with `--observer --ocr`. It never changes the baseline status. See evolution.md for the separate synthetic registry evaluator and verifier.
+
+V0.10: `--recovery-shadow` requires `--observer --ocr`; unverified suggested text is separate from the original. See recovery.md.
