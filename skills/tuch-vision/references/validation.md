@@ -45,3 +45,12 @@ five core smoke checks PASS and five-record supervisor lineage verified.
 Offline local-source core installation in a fresh system-site-packages venv
 PASS (pre-existing shared dependencies; not a clean dependency installation).
 Pinned remote bootstrap and target agent integration not executed.
+
+## V0.15 observed results
+179 unit tests passed (23 added since V0.14); six inherited real-engine checks
+passed and five core smoke checks passed. Five-record supervisor lineage verified.
+Synthetic structured-doc benchmark: 25/28 expected outcomes, 2 failed English OCR
+cases, 1 Spanish OCR case blocked; 20/20 text/PDF cases and 5/5 explicitly declared
+links passed. OCR losses produce review, not automatic acceptance. New actual local
+FlowCert digest and TADE metadata checks executed; PhiCS intentionally not applied
+to commercial documents. No real documents or commercial deployment verified.
