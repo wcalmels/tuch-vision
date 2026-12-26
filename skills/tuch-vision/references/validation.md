@@ -54,3 +54,14 @@ cases, 1 Spanish OCR case blocked; 20/20 text/PDF cases and 5/5 explicitly decla
 links passed. OCR losses produce review, not automatic acceptance. New actual local
 FlowCert digest and TADE metadata checks executed; PhiCS intentionally not applied
 to commercial documents. No real documents or commercial deployment verified.
+
+## V0.16 observed results
+204 unit tests passed (25 new), 22/22 synthetic table and ledger expectations
+met; 6 inherited real-engine checks and 5 core smoke checks passed.
+Five-record supervisor lineage verified. Historical V0.15 OCR replay:
+two English inputs 5/7 expected fields on baseline and both alternate routes,
+zero suggestions; Spanish shadow blocked (English-only; spa not installed).
+No production promotion. Real FlowCert digest and TADE candidate metadata
+executed on an anomalous synthetic ledger; PhiCS remains uncalibrated.
+No real documents, arbitrary tables, target agent installation or commercial
+listing validated.
