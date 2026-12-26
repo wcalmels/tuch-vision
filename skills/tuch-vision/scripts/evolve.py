@@ -100,6 +100,9 @@ def evaluate(fonts):
 
 def check_result(result):
     e=result["evidence"]
+    if e.get("schema")=="vision-selector-evidence/1":
+        from benchmark_selector import check_result as check_selector
+        return check_selector(result)
     if e.get("schema")=="vision-recovery-evidence/1":
         from benchmark_recovery import check_result as check_recovery
         return check_recovery(result)
@@ -130,7 +133,7 @@ def verify_registry(registry):
         if digest(data["result"]) in seen:raise ValueError("duplicate result")
         check_result(data["result"])
         evidence=data["result"]["evidence"]
-        if evidence.get("schema")=="vision-recovery-evidence/1" and evidence["dependency"] not in eligible:raise ValueError("missing eligible predecessor")
+        if evidence.get("schema") in ("vision-recovery-evidence/1","vision-selector-evidence/1") and evidence["dependency"] not in eligible:raise ValueError("missing eligible predecessor")
         if data["result"]["decision"]=="SYNTHETIC_GATE_PASS":eligible.add(evidence["candidate"])
         seen.add(digest(data["result"]));previous=record["record_sha256"]
     return previous
