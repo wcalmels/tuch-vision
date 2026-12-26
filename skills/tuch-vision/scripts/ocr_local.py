@@ -40,7 +40,7 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False):
     rows = []
     policy = None
     if adaptive:
@@ -63,6 +63,12 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False, observ
         try:
             if observer:
                 details = observe(u.image_path, language, obs_policy)
+                if coverage_shadow:
+                    from strategy import coverage
+                    try:
+                        details["coverage_shadow"]=coverage(u.image_path,details["text"])
+                    except (ValueError,RuntimeError,OSError):
+                        details["coverage_shadow"]={"status":"failed","reason":"candidate_evaluation_failed"}
             elif multipath:
                 details = multipath_recognize(u.image_path, language, mp_policy)
             elif adaptive:
@@ -99,6 +105,12 @@ def markdown(rows, language):
             lines += [f"  - Observer: {'REVIEW REQUIRED' if row['review'] else 'no review trigger'}; exact route support {row['exact_support']}", ""]
             if row["reasons"]:
                 lines += ["  - Reasons: " + ", ".join(row["reasons"]), ""]
+        if "coverage_shadow" in row:
+            c=row["coverage_shadow"]
+            if c["status"]=="evaluated":
+                lines += [f"  - Experimental coverage shadow: {c['ink_bands']} ink bands; {c['ocr_lines']} OCR lines; candidate suggests review: {c['suggest_review']}. Not part of baseline decision.", ""]
+            else:
+                lines += [f"  - Experimental coverage shadow: {c['status']}; {c['reason']}.", ""]
         if row["text"]:
             lines += ["    " + line for line in row["text"].splitlines()] + [""]
     return "\n".join(lines)
