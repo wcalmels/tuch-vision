@@ -40,8 +40,12 @@ def recognize(image: Path, language: str):
     return proc.stdout.decode("utf-8", errors="replace").strip()
 
 
-def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False):
+def audit_units(units, language: str, *, adaptive=False, multipath=False, observer=False, coverage_shadow=False, recovery_shadow=False, selector_shadow=False):
     rows = []
+    if recovery_shadow and selector_shadow:raise ValueError("choose only one recovery strategy")
+    if selector_shadow:
+        from selector import RouteCache, select
+        cache=RouteCache()
     policy = None
     if adaptive:
         from adaptive import adaptive_recognize, load_policy
@@ -73,6 +77,11 @@ def audit_units(units, language: str, *, adaptive=False, multipath=False, observ
                     from recovery import recover
                     try:
                         details["recovery_shadow"]=recover(u.image_path,language,details)
+                    except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
+                        details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
+                if selector_shadow:
+                    try:
+                        details["recovery_shadow"]=select(u.image_path,language,details,cache)
                     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError):
                         details["recovery_shadow"]={"status":"failed","reason":"candidate_evaluation_failed","extra_calls":0,"suggested_text":None}
             elif multipath:
@@ -120,6 +129,8 @@ def markdown(rows, language):
         if "recovery_shadow" in row:
             c=row["recovery_shadow"]
             lines += [f"  - Experimental recovery candidate: {c['status']}; {c['reason']}; extra attempts {c['extra_calls']}. Original preserved.", ""]
+            if "cache_hits" in c:
+                lines += [f"  - Selector: {c['cache_hits']} exact-raster cache hits; {c['route_evaluations']} route evaluations.", ""]
             if c.get("suggested_text"):
                 lines += ["  - REVIEW REQUIRED: candidate transcription (unverified, never substituted):", ""]
                 lines += ["    " + line for line in c["suggested_text"].splitlines()] + [""]
