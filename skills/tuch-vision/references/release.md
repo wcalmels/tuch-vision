@@ -47,3 +47,9 @@ preflight, real/synthetic separation, latency and quality metrics, and an explic
 evidence gate. The benchmark uses synthetic PDF-rendered pages; Spanish is blocked
 in the observed environment. No commercial release, real-data validation, policy
 promotion, or production authorization. See commercial.md and pilot-results.json.
+
+## V0.15.0 — structured document intelligence
+Opt-in bilingual labeled-field extraction and bounded arithmetic/explicit full-order
+checks for invoice, order, dispatch; limited metadata for contract and report.
+Native text, native-text PDF and explicit image OCR. No complex layout understanding,
+tax validity, automatic linkage or production authorization. See docintel.md.
