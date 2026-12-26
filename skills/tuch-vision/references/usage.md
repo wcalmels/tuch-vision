@@ -137,3 +137,7 @@ Read commercial.md and pilot-manifest-example.json. Run scripts/pilot.py doctor
 before the pilot. Run pilot.py run with an authorized project, manifest and new
 JSON report. The operator provides independent ground truth and verifies rights.
 No experimental engine or cloud API is required.
+
+## V0.15 structured documents
+See docintel.md and docintel-manifest-example.json. Separate opt-in command,
+no change to original audit or OCR modes. Local report includes selected fields.
