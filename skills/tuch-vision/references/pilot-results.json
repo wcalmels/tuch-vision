@@ -1,0 +1,355 @@
+{
+  "schema": "vision-pilot-result/1",
+  "scope": "native_single_language_ocr_only",
+  "preflight": {
+    "schema": "vision-pilot-preflight/1",
+    "skill_version": "0.14.0",
+    "core_version": "0.2.1",
+    "core_ready": true,
+    "ocr_version": "tesseract 5.5.0",
+    "languages": {
+      "eng": {
+        "status": "available",
+        "reason": null
+      },
+      "spa": {
+        "status": "blocked",
+        "reason": "language_model_unavailable"
+      }
+    },
+    "bilingual_environment_ready": false,
+    "experimental_engines_required": false,
+    "production_authorized": false,
+    "next_step": "Install missing trusted local language data separately; no automatic install."
+  },
+  "gate": {
+    "min_real_cases_per_language": 20,
+    "max_mean_cer": 0.05,
+    "max_case_cer": 0.2,
+    "min_exact_rate": 0.8,
+    "require_no_blocked_or_failed_cases": true,
+    "production_authorized": false
+  },
+  "summary": {
+    "eng": {
+      "synthetic_render": {
+        "submitted": 12,
+        "executed": 12,
+        "blocked": 0,
+        "failed": 0,
+        "exact": 9,
+        "mean_cer": 0.004819945312903059,
+        "mean_wer": 0.0297979797979798,
+        "max_cer": 0.028169014084507043,
+        "mean_seconds": 0.12936225,
+        "p95_seconds": 0.198919
+      },
+      "authorized_real": {
+        "submitted": 0,
+        "executed": 0,
+        "blocked": 0,
+        "failed": 0,
+        "exact": 0,
+        "mean_cer": null,
+        "mean_wer": null,
+        "max_cer": null,
+        "mean_seconds": null,
+        "p95_seconds": null
+      }
+    },
+    "spa": {
+      "synthetic_render": {
+        "submitted": 12,
+        "executed": 0,
+        "blocked": 12,
+        "failed": 0,
+        "exact": 0,
+        "mean_cer": null,
+        "mean_wer": null,
+        "max_cer": null,
+        "mean_seconds": null,
+        "p95_seconds": null
+      },
+      "authorized_real": {
+        "submitted": 0,
+        "executed": 0,
+        "blocked": 0,
+        "failed": 0,
+        "exact": 0,
+        "mean_cer": null,
+        "mean_wer": null,
+        "max_cer": null,
+        "mean_seconds": null,
+        "p95_seconds": null
+      }
+    }
+  },
+  "decision": {
+    "status": "PILOT_BLOCKED",
+    "reasons": [
+      "bilingual_environment_not_ready",
+      "eng_insufficient_real_examples",
+      "spa_insufficient_real_examples",
+      "submitted_cases_incomplete"
+    ],
+    "production_authorized": false,
+    "real_source_attestation": "operator_declared_not_independently_verified"
+  },
+  "cases": [
+    {
+      "id": "eng-1-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.146961,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 65,
+      "words": 11
+    },
+    {
+      "id": "eng-1-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.120799,
+      "cer": 0.015384615384615385,
+      "wer": 0.09090909090909091,
+      "characters": 65,
+      "words": 11
+    },
+    {
+      "id": "eng-2-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.12425,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 71,
+      "words": 12
+    },
+    {
+      "id": "eng-2-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.108244,
+      "cer": 0.028169014084507043,
+      "wer": 0.16666666666666666,
+      "characters": 71,
+      "words": 12
+    },
+    {
+      "id": "eng-3-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.151265,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 78,
+      "words": 11
+    },
+    {
+      "id": "eng-3-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.125172,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 78,
+      "words": 11
+    },
+    {
+      "id": "eng-4-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.127247,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 70,
+      "words": 10
+    },
+    {
+      "id": "eng-4-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.100341,
+      "cer": 0.014285714285714285,
+      "wer": 0.1,
+      "characters": 70,
+      "words": 10
+    },
+    {
+      "id": "eng-5-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.198919,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 68,
+      "words": 9
+    },
+    {
+      "id": "eng-5-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.107336,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 68,
+      "words": 9
+    },
+    {
+      "id": "eng-6-clean",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.135548,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 58,
+      "words": 8
+    },
+    {
+      "id": "eng-6-degraded",
+      "language": "eng",
+      "source_kind": "synthetic_render",
+      "status": "executed",
+      "seconds": 0.106265,
+      "cer": 0.0,
+      "wer": 0.0,
+      "characters": 58,
+      "words": 8
+    },
+    {
+      "id": "spa-1-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-1-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-2-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-2-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-3-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-3-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-4-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-4-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-5-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-5-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-6-clean",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    },
+    {
+      "id": "spa-6-degraded",
+      "language": "spa",
+      "source_kind": "synthetic_render",
+      "status": "blocked",
+      "reason": "language_model_unavailable",
+      "seconds": null,
+      "cer": null,
+      "wer": null
+    }
+  ],
+  "timing_scope": "native OCR wall-clock only; excludes metric computation; environment-specific",
+  "privacy": "metrics and operator case IDs only; no source images, paths, text or recognized content in output",
+  "fixture_scope": "24 synthetic PDF-rendered images, six text templates per language with clean/degraded variants; no real scans"
+}
