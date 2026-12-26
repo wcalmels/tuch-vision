@@ -3,7 +3,7 @@ name: tuch-vision
 description: Audit user-authorized manuscript DOCX files, figures, screenshot folders, tables of contents and editorial progress using the local TUCH-Vision engine. Use for document and visual quality assurance, not for generating images or certifying scientific truth.
 metadata:
   author: Walter Calmels / TUCH Systems
-  version: "0.11.0"
+  version: "0.12.0"
   core: "0.2.1"
 compatibility: Python 3.11+ with TUCH-Vision core 0.2.1 installed in the same interpreter. Optional local native Tesseract executable and language data.
 license: MIT
@@ -28,3 +28,5 @@ Commercial scope and limits: [release notes](references/release.md).
 10. Optional `--recovery-shadow` with `--observer --ocr` produces separate unverified English OCR recovery suggestions, max six additional route attempts. Preserve the original and require human review; never substitute suggestions or clear existing review. See [recovery](references/recovery.md).
 
 11. Optional `--selector-shadow` with `--observer --ocr` (not with `--recovery-shadow`) adds a bounded per-audit raster cache and early infeasibility checks. Never persist cached OCR text or substitute candidate suggestions. Review remains mandatory. See [selector](references/selector.md).
+
+12. Optional `--insight-shadow --insight-budget 0..6` with `--observer --ocr` (mutually exclusive with other recovery modes) explores high-risk bands first, verifies only plausible full insertions, and abstains when budget is insufficient. Default six additional attempts. Budget exhaustion requires review. See [insight](references/insight.md).
