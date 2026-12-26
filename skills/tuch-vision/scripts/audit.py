@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.9.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.10.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -161,12 +161,15 @@ def audit(args):
         raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
     if (args.adaptive or args.multipath or args.observer) and not args.ocr:
         raise ValueError("adaptive/multipath requires --ocr")
+    if getattr(args,"recovery_shadow",False) and not args.observer:
+        raise ValueError("--recovery-shadow requires --observer and --ocr")
     if getattr(args,"coverage_shadow",False) and not args.observer:
         raise ValueError("--coverage-shadow requires --observer and --ocr")
     if sum((args.adaptive,args.multipath,args.observer))>1:
         raise ValueError("select only one adaptive mode")
     ocr_counts = None
     treatment_counts = None
+    recovery_summary = None
     policy_sha = None
     route_attempts = None
     observer_reviews = None
@@ -208,7 +211,7 @@ def audit(args):
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
                 if args.ocr:
-                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False))
+                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False), recovery_shadow=getattr(args,"recovery_shadow",False))
                     if args.adaptive or args.multipath or args.observer:
                         if args.observer:
                             from observer import policy_digest
@@ -226,6 +229,10 @@ def audit(args):
                             treatment_counts[action] = treatment_counts.get(action,0)+1
                     ocr_counts = {key: sum(row["status"] == key for row in rows)
                                   for key in ("recognized", "empty", "failed", "missing_media")}
+                    if getattr(args,"recovery_shadow",False):
+                        recovered=[row["recovery_shadow"] for row in rows if "recovery_shadow" in row]
+                        recovery_summary={"suggestions":sum(x["status"]=="suggested" for x in recovered), "extra_attempts":sum(x["extra_calls"] for x in recovered), "evaluated":len(recovered)}
+                        if recovery_summary["suggestions"] or any(x["status"]=="failed" for x in recovered):status="review"
                     report += ocr_markdown(rows, args.ocr_lang)
                     if not rows or any(row["status"] != "recognized" or row.get("review",False) for row in rows):
                         status = "review"
@@ -241,7 +248,7 @@ def audit(args):
     with out.open("x", encoding="utf-8") as stream:
         stream.write(header + report)
     return {"status": status, "units": units, "report": str(out),
-            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "multipath":args.multipath, "observer":args.observer,"observer_reviews":observer_reviews, "route_attempts":route_attempts, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": integration["results"]["phics"]["status"] if integration else "not_executed", "spectral": "not_executed", "engines": integration}
+            "ocr_requested": args.ocr, "ocr_counts": ocr_counts, "adaptive": args.adaptive, "multipath":args.multipath, "observer":args.observer,"observer_reviews":observer_reviews, "route_attempts":route_attempts, "treatments": treatment_counts, "policy_sha256": policy_sha, "phics": integration["results"]["phics"]["status"] if integration else "not_executed", "spectral": "not_executed", "engines": integration, "recovery_shadow": recovery_summary}
 
 
 def main(argv=None):
@@ -261,6 +268,7 @@ def main(argv=None):
             p.add_argument("--adaptive", action="store_true")
             p.add_argument("--multipath",action="store_true")
             p.add_argument("--observer",action="store_true")
+            p.add_argument("--recovery-shadow",action="store_true",help="experimental recovery suggestions; preserve original and require review")
             p.add_argument("--coverage-shadow",action="store_true",help="experimental line-coverage diagnostic only; no policy changes")
         else:
             p.set_defaults(ocr=False, adaptive=False, multipath=False,observer=False)
