@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "policy_sha256": "3ae40689fa32075d5fe72f90325f6c0b76b08c1fc73b4726d3ab9172ad38f7e7",
+  "scope": "frozen synthetic evaluation evidence; not runtime learning",
+  "entries": [
+    {
+      "family": "blur",
+      "n": 6,
+      "routes": {
+        "original": 5,
+        "contrast_sharp": 1
+      },
+      "review": 4,
+      "error_unflagged": [],
+      "correct_flagged": [
+        "observer-blur-2"
+      ]
+    },
+    {
+      "family": "faint",
+      "n": 6,
+      "routes": {
+        "original": 6
+      },
+      "review": 0,
+      "error_unflagged": [],
+      "correct_flagged": []
+    },
+    {
+      "family": "mixed",
+      "n": 6,
+      "routes": {
+        "original": 4,
+        "contrast_sharp": 2
+      },
+      "review": 5,
+      "error_unflagged": [
+        "observer-mixed-1"
+      ],
+      "correct_flagged": []
+    },
+    {
+      "family": "normal",
+      "n": 6,
+      "routes": {
+        "original": 6
+      },
+      "review": 0,
+      "error_unflagged": [],
+      "correct_flagged": []
+    },
+    {
+      "family": "numeric",
+      "n": 6,
+      "routes": {
+        "original": 4,
+        "deskew": 1,
+        "deskew_contrast_scale2": 1
+      },
+      "review": 2,
+      "error_unflagged": [],
+      "correct_flagged": []
+    },
+    {
+      "family": "skew",
+      "n": 6,
+      "routes": {
+        "original": 2,
+        "deskew_contrast_scale2": 2,
+        "contrast_sharp": 1,
+        "deskew": 1
+      },
+      "review": 2,
+      "error_unflagged": [
+        "observer-skew-0"
+      ],
+      "correct_flagged": []
+    },
+    {
+      "family": "tiny",
+      "n": 6,
+      "routes": {
+        "contrast_scale2": 2,
+        "original": 4
+      },
+      "review": 2,
+      "error_unflagged": [],
+      "correct_flagged": [
+        "observer-tiny-0",
+        "observer-tiny-1"
+      ]
+    }
+  ],
+  "open_failures": [
+    {
+      "id": "observer-skew-0",
+      "type": "correlated_consensus_error",
+      "status": "OPEN",
+      "expected": "Invoice 26086\nNet 673.99 USD",
+      "observed": "Invoice 26086\nNet 673.99 Usp"
+    },
+    {
+      "id": "observer-mixed-1",
+      "type": "correlated_consensus_error",
+      "status": "OPEN",
+      "expected": "Invoice 31493\nNet 561.13 USD",
+      "observed": "Net 561.13 usp"
+    }
+  ]
+}
