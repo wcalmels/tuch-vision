@@ -1,18 +1,23 @@
-# TUCH-Vision Skill 0.6.0 — experimental multipath candidate
+# TUCH-Vision Skill 0.7.0 — critical observer, experimental
 
-Preserves core 0.2.1, V0.5 frozen policy, original OCR and prior evidence.
-New fixed multi-route policy TV06-MP-01, native Tesseract TSV confidence,
-sequential image transforms, confidence-gain/coverage gate, original-first
-baseline, maximum four OCR calls, temporary images, trace and policy SHA256.
-No online learning and no comparison to ground truth in inference. Confidence
-is not calibrated correctness; one regression against V0.5 is observed.
-V0.6 does not replace V0.5 or baseline. Opt-in only.
+Core 0.2.1 and previous OCR modes preserved. New explicit --observer, maximum
+four same-engine routes, early stop on high-confidence exact agreement,
+eligible-transcription consensus preference without fragment merging,
+numeric/text contradiction alerts, low-confidence/no-agreement flags,
+review indicator, policy digest and aggregate evidence registry.
 
-Fresh 36 synthetic challenge images, seed 603, six degradation families,
-two fonts different from V0.5. V0.6 improves macro CER against baseline and
-V0.5 but adds latency. No retuning on this test. The comparison involves native
-Tesseract plain text for original/V0.5 vs TSV reconstructed text for V0.6; this
-can contribute to differences even when original route is selected. The test
-is not a real-document nor multilingual benchmark. English-only routes.
-No actual FlowCert, TADE or PhiCS integration; evidence-oriented method only.
-No clean-install, agent or marketplace certification. No commercial listing.
+Fresh 42 synthetic invoice/lot cases (not actual invoices), seed 704,
+Liberation Sans and Serif. Fixed policy before run, no retuning.
+All 42 V0.7 texts equal V0.6, no OCR accuracy improvement over V0.6.
+12/14 error cases flagged, 2 missed; 3/28 correct cases flagged.
+27 unflagged (25 correct, 2 erroneous), 15 flagged. No automatic acceptance.
+Two correlated consensus errors: erroneous unit text and omitted invoice header.
+One route engine and transformations are not independent witnesses.
+Compute increased from 2.643 to 3 mean attempted routes; early stop tested but
+no aggregate speed improvement. No claim of production-grade accuracy.
+
+Registry records challenge evidence by family with OPEN missed errors; it does
+not store customer data, learn online or modify policy at runtime.
+Real documents, multilingual benchmarks, actual FlowCert/TADE/PhiCS, clean
+installation and target agents/marketplace verification remain pending.
+No commercial listing or billing enabled. MIT candidate, opt-in.
