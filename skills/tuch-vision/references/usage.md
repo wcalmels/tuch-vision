@@ -1,4 +1,4 @@
-# Usage / Uso — V0.5
+# Usage / Uso — V0.6
 
 Requires Python 3.11+ and MIT core 0.2.1 (pinned commit
 441988db084e640a29461a59ee859d57946e1733).
@@ -68,3 +68,29 @@ independent validation. Do not deploy a freshly calibrated policy automatically.
 Español: --adaptive es opcional y experimental; el motor conserva el original.
 La política solo está calibrada en inglés. El informe indica el tratamiento y
 si hubo retorno al original. No se aprende automáticamente de archivos del usuario.
+
+## V0.6 experimental multipath
+    python scripts/audit.py screens --project /path/book --input screenshots --out mp-report.md --ocr --ocr-lang eng --multipath
+    python scripts/audit.py figures --project /path/book --input manuscript.docx --out mp-figures.md --ocr --multipath
+
+Use --multipath or --adaptive, never both. Native Tesseract TSV returns text and
+word confidence; the adapter uses character-weighted mean confidence as a routing
+heuristic, **not a probability of correctness**. At most four OCR calls per image,
+each with a 30s timeout. Original is always evaluated first. High-confidence
+originals skip routes; otherwise up to three predetermined sequential treatments
+are evaluated. A confidence margin and character coverage gate protect against
+short high-confidence fragments but cannot guarantee textual accuracy. Empty
+originals require a minimum confidence and length to recover. If alternatives
+do not pass the gate, original is returned. Transformations are temporary and
+original files are not modified. The trace records candidate confidence,
+character count, selected route and policy hash. Candidate routing is calibrated
+for English-like dark text on light images only; other installed languages
+get one native TSV call. No language data is downloaded automatically.
+Real documents and Spanish recognition are unvalidated.
+
+Benchmark (fresh synthetic set; no training from this result):
+    python scripts/benchmark_multipath.py --fonts /path/Serif.ttf /path/Mono.ttf --out new-benchmark.json
+
+Español: --multipath es experimental. Máximo cuatro llamadas OCR por imagen,
+selección por confianza y cobertura, sin garantizar exactitud. Mantener los
+modos original y adaptativo V0.5 para comparación.
