@@ -131,3 +131,9 @@ V0.11 experimental `--selector-shadow` requires `--observer --ocr` and is mutual
 V0.12 experimental `--insight-shadow` requires `--observer --ocr`, exclusive of other recovery modes. Optional `--insight-budget` 0..6 (default 6); exhausted budget requires review. See insight.md.
 
 V0.13 experimental `--supervisor-shadow` requires `--observer --ocr`, exclusive of other recovery modes. `--supervisor-budget` 0..6 (default 6); bounded lower budgets may lose suggestions and require review on exhaustion. See supervisor.md.
+
+## Bilingual pilot (v0.14)
+Read commercial.md and pilot-manifest-example.json. Run scripts/pilot.py doctor
+before the pilot. Run pilot.py run with an authorized project, manifest and new
+JSON report. The operator provides independent ground truth and verifies rights.
+No experimental engine or cloud API is required.
