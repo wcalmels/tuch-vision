@@ -27,3 +27,6 @@ Actual opt-in local connectors for FlowCert digest, TADE candidate metadata and 
 
 ## V0.9.0
 Added a fixed layout-coverage shadow candidate and a hash-linked synthetic strategy evaluation registry. TADE validates candidate metadata; FlowCert verifies the evidence digest. No automatic promotion or change to OCR selection; PhiCS retains V0.8 scope.
+
+## V0.10.0
+Bounded candidate recombination: coverage gate + two contrast/scale routes on line crops, strict unique insertion, shadow-only suggestion. Historical V0.9 evidence preserved and recovery candidate appended. No automatic activation.
