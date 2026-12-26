@@ -1,0 +1,366 @@
+{
+  "scope": "controlled synthetic tables and historical OCR replay; no real documents",
+  "cases": [
+    {
+      "id": "order-two-items",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    },
+    {
+      "id": "aligned-spanish",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    },
+    {
+      "id": "row-arithmetic",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "line_arithmetic_mismatch",
+      "issues": [
+        "line_arithmetic_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "net-sum",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "net_sum_mismatch",
+      "issues": [
+        "net_sum_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "duplicate-sku",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "duplicate_sku",
+      "issues": [
+        "duplicate_sku",
+        "net_sum_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "invalid-zero",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "invalid_row",
+      "issues": [
+        "invalid_row",
+        "no_items"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "unclosed-table",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "unclosed_or_missing_table",
+      "issues": [
+        "unclosed_or_missing_table"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "tax-total",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "total_arithmetic_mismatch",
+      "issues": [
+        "total_arithmetic_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "partial",
+      "expected": "partial",
+      "actual": "partial",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    },
+    {
+      "id": "closed-complete",
+      "expected": "balanced",
+      "actual": "balanced",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    },
+    {
+      "id": "closure-incomplete",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "closure_incomplete",
+      "issues": [
+        "closure_incomplete"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "oversupply",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "over_dispatch",
+      "issues": [
+        "over_dispatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "overinvoice",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "over_invoice",
+      "issues": [
+        "invoice_exceeds_dispatch",
+        "over_invoice"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "invoice-before-dispatch",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "invoice_exceeds_dispatch",
+      "issues": [
+        "invoice_exceeds_dispatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong-unit",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "unit_mismatch",
+      "issues": [
+        "unit_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "unknown-sku",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "unknown_sku",
+      "issues": [
+        "unknown_sku"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong-price",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "unit_price_mismatch",
+      "issues": [
+        "unit_price_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong-currency",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "currency_mismatch",
+      "issues": [
+        "currency_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong-reference",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "reference_or_party_mismatch",
+      "issues": [
+        "reference_or_party_mismatch"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "duplicate-identity",
+      "expected": "review",
+      "actual": "review",
+      "expected_issue": "duplicate_document_identity",
+      "issues": [
+        "duplicate_document_identity"
+      ],
+      "outcome": "pass"
+    },
+    {
+      "id": "pdf-table-pipeline",
+      "expected": "checks_passed",
+      "actual": "checks_passed",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    },
+    {
+      "id": "pdf-ledger-pipeline",
+      "expected": "partial",
+      "actual": "partial",
+      "expected_issue": null,
+      "issues": [],
+      "outcome": "pass"
+    }
+  ],
+  "counts": {
+    "pass": 22,
+    "fail": 0
+  },
+  "ocr_replay": [
+    {
+      "id": "ocr_en",
+      "status": "abstain",
+      "baseline": {
+        "status": "review",
+        "matched_fields": 5,
+        "total_fields": 7,
+        "issues": [
+          "missing:net",
+          "missing:unit",
+          "unrecognized_line"
+        ]
+      },
+      "routes": [
+        {
+          "psm": 4,
+          "quality": {
+            "status": "review",
+            "matched_fields": 5,
+            "total_fields": 7,
+            "issues": [
+              "missing:net",
+              "missing:unit",
+              "unrecognized_line"
+            ]
+          }
+        },
+        {
+          "psm": 11,
+          "quality": {
+            "status": "review",
+            "matched_fields": 5,
+            "total_fields": 7,
+            "issues": [
+              "missing:net",
+              "missing:unit",
+              "unrecognized_line"
+            ]
+          }
+        }
+      ],
+      "candidate": null,
+      "seconds": 0.5571
+    },
+    {
+      "id": "ocr_degraded",
+      "status": "abstain",
+      "baseline": {
+        "status": "review",
+        "matched_fields": 5,
+        "total_fields": 7,
+        "issues": [
+          "missing:net",
+          "missing:unit",
+          "unrecognized_line"
+        ]
+      },
+      "routes": [
+        {
+          "psm": 4,
+          "quality": {
+            "status": "review",
+            "matched_fields": 5,
+            "total_fields": 7,
+            "issues": [
+              "missing:net",
+              "missing:unit",
+              "unrecognized_line"
+            ]
+          }
+        },
+        {
+          "psm": 11,
+          "quality": {
+            "status": "review",
+            "matched_fields": 5,
+            "total_fields": 7,
+            "issues": [
+              "missing:net",
+              "missing:unit",
+              "unrecognized_line"
+            ]
+          }
+        }
+      ],
+      "candidate": null,
+      "seconds": 0.6554
+    },
+    {
+      "id": "ocr_es",
+      "status": "blocked",
+      "baseline": null,
+      "routes": [],
+      "candidate": null,
+      "seconds": 0.0
+    }
+  ],
+  "engines": {
+    "flowcert": {
+      "status": "executed",
+      "scope": "canonical_digest_crosscheck",
+      "digest": "ff44c6dda0ae54d17023287fb8d2f29b757bfe23df44b0d1c7932d9156319fb1",
+      "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+      "scientific_certification": false
+    },
+    "tade": {
+      "status": "not_applicable",
+      "reason": "no_review_candidate"
+    },
+    "phics": {
+      "status": "not_applicable",
+      "reason": "no_validated_commercial_baseline"
+    }
+  },
+  "production_authorized": false,
+  "anomaly_engine_checks": {
+    "flowcert": {
+      "status": "executed",
+      "scope": "canonical_digest_crosscheck",
+      "digest": "383ea6675f3caca972ad5b89e800e49b7a6b020754ade9de766ee69a94ab9837",
+      "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+      "scientific_certification": false
+    },
+    "tade": {
+      "status": "executed",
+      "scope": "candidate_metadata_gate",
+      "candidate": {
+        "id": "vision-review-semantic",
+        "dependencies": [],
+        "domain": "Local document audit; human-reviewed candidate only",
+        "tests": [
+          "independent_ground_truth",
+          "held_out_regression"
+        ],
+        "status": "CANDIDATE",
+        "production_authorized": false
+      },
+      "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+      "automatic_learning": false
+    },
+    "phics": {
+      "status": "not_applicable",
+      "reason": "no_validated_commercial_baseline"
+    }
+  }
+}
