@@ -1,0 +1,7 @@
+{
+  "schema": "vision-pilot-manifest/1",
+  "cases": [
+    {"id":"en-001","image":"images/en-001.png","truth":"truth/en-001.txt","language":"eng","source_kind":"authorized_real"},
+    {"id":"es-001","image":"images/es-001.png","truth":"truth/es-001.txt","language":"spa","source_kind":"authorized_real"}
+  ]
+}
