@@ -1,0 +1,1043 @@
+{
+  "schema": "vision-strategy-registry/1",
+  "records": [
+    {
+      "previous_sha256": null,
+      "result": {
+        "evidence": {
+          "schema": "vision-strategy-evidence/1",
+          "candidate": "vision-line-coverage-v1",
+          "gate": {
+            "minimum_new_errors_each_split": 2,
+            "maximum_new_false_positives_each_split": 0,
+            "minimum_cases_each_split": 24,
+            "transcription_changed": false,
+            "extra_ocr_calls": 0
+          },
+          "seeds": {
+            "development": 19091,
+            "heldout": 90193
+          },
+          "backend": "tesseract 5.5.0",
+          "observer_policy_sha256": "3ae40689fa32075d5fe72f90325f6c0b76b08c1fc73b4726d3ab9172ad38f7e7",
+          "candidate_source_sha256": "82c0419979e7d333acf58fbadf26f8d03ce6f358cc623bf50170b1a79e60edc9",
+          "font_sha256": [
+            "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+            "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4"
+          ],
+          "tade": {
+            "status": "executed",
+            "scope": "metadata_gate",
+            "candidate": {
+              "id": "vision-line-coverage-v1",
+              "dependencies": [],
+              "domain": "Experimental omitted-line review guard",
+              "tests": [
+                "development_ground_truth",
+                "heldout_ground_truth",
+                "no_review_clearance",
+                "no_extra_ocr"
+              ],
+              "status": "CANDIDATE",
+              "production_authorized": false
+            },
+            "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590"
+          },
+          "splits": {
+            "development": [
+              {
+                "id": "development-clean-0",
+                "family": "clean",
+                "case_sha256": "1b0bae0b68e67624d173ad779628df0a795859b5e86f2d5071265d93a9e7d84e",
+                "ground_truth": "Reference 51339\nBalance 233.93 USD",
+                "transcription": "Reference 51339\nBalance 233.93 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-clean-1",
+                "family": "clean",
+                "case_sha256": "f5530bf55423b8d0f6de28b47739e625ef877782985d033f2c53437aa20545b3",
+                "ground_truth": "Reference 38380\nBalance 213.66 USD",
+                "transcription": "Reference 38380\nBalance 213.66 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-clean-2",
+                "family": "clean",
+                "case_sha256": "6bf12a27a832ff4612f0cce68741a89414d07f47cd938164e02442d42aa96d3b",
+                "ground_truth": "Reference 34449\nBalance 460.22 USD",
+                "transcription": "Reference 34449\nBalance 460.22 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-clean-3",
+                "family": "clean",
+                "case_sha256": "1bb7d1e30c3ae7b4f6b980f73f8d7eb36ef7cbb1e8fec56ffcdb6213e6123d8d",
+                "ground_truth": "Reference 83770\nBalance 789.30 USD",
+                "transcription": "Reference 83770\nBalance 789.30 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-faint_header-0",
+                "family": "faint_header",
+                "case_sha256": "6a0b7bfbf088183bc05c77a8366d207d97e22f288c415683a967356976540dc9",
+                "ground_truth": "Reference 98851\nBalance 550.12 USD",
+                "transcription": "Reference 98851\nBalance 550.12 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-faint_header-1",
+                "family": "faint_header",
+                "case_sha256": "9fd32b13ec961811757d745f30e7071298c88a2af662706f16810a8b39f440df",
+                "ground_truth": "Reference 18532\nBalance 894.15 USD",
+                "transcription": "Balance 894.15 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": true,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 4
+              },
+              {
+                "id": "development-faint_header-2",
+                "family": "faint_header",
+                "case_sha256": "12c18e7525e89515d87cdea86a70d117f347fb1242d5b960a3368dc565c29642",
+                "ground_truth": "Reference 89298\nBalance 389.15 USD",
+                "transcription": "Balance 389.15 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-faint_header-3",
+                "family": "faint_header",
+                "case_sha256": "3d3acc385dbefd052983cf5db40dbad8628f80559d54ef975998c684df505ace",
+                "ground_truth": "Reference 50329\nBalance 299.89 USD",
+                "transcription": "Balance 299.89 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-tiny_header-0",
+                "family": "tiny_header",
+                "case_sha256": "5d2e76f07951a0754fdde88d502999647ea5501c73af18a718715ea50a115526",
+                "ground_truth": "Reference 88241\nBalance 353.35 USD",
+                "transcription": "Balance 353.35 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-tiny_header-1",
+                "family": "tiny_header",
+                "case_sha256": "de884bcb05facda61b05662ce7546aaee58d6cbcc06dba8b34fbaaa92a7ed363",
+                "ground_truth": "Reference 80331\nBalance 455.95 USD",
+                "transcription": "Balance 455.95 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-tiny_header-2",
+                "family": "tiny_header",
+                "case_sha256": "387d372ca15180f194d78e79a04cfcfdb33e43719b10668dd11f4dd5cf8c9409",
+                "ground_truth": "Reference 36162\nBalance 612.19 USD",
+                "transcription": "Balance 612.19 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-tiny_header-3",
+                "family": "tiny_header",
+                "case_sha256": "061bdac37e3444fd56f63173ba9fb694a10ccc682b4f4b75751b35f2041f51fb",
+                "ground_truth": "Reference 71034\nBalance 832.32 USD",
+                "transcription": "Balance 832.32 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-three_lines-0",
+                "family": "three_lines",
+                "case_sha256": "fa24a64f27aa6aad615b9fa5bd05c4788f48217ca1e7e1815a6b86db7f4ef4a7",
+                "ground_truth": "Reference 23994\nBalance 941.93 USD\nReviewed sample",
+                "transcription": "Reference 23994\nBalance 941.93 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-three_lines-1",
+                "family": "three_lines",
+                "case_sha256": "155fd1742f19e790d5c3ad2b7d2f37cf3dd7c38cfbc1315882ed52490c88fe29",
+                "ground_truth": "Reference 22201\nBalance 756.68 USD\nReviewed sample",
+                "transcription": "Reference 22201\nBalance 756.68 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-three_lines-2",
+                "family": "three_lines",
+                "case_sha256": "5b9151cf17aa87156c48538a5c7bd6b64de2f6a2b9c830515234d7004ee81620",
+                "ground_truth": "Reference 98422\nBalance 977.96 USD\nReviewed sample",
+                "transcription": "Reference 98422\nBalance 977.96 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-three_lines-3",
+                "family": "three_lines",
+                "case_sha256": "f7727ca6c30d301f1ab2ed80d99f873d9179f3c0560c63c2054b692aec31607e",
+                "ground_truth": "Reference 99178\nBalance 560.57 USD\nReviewed sample",
+                "transcription": "Reference 99178\nBalance 560.57 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-one_line-0",
+                "family": "one_line",
+                "case_sha256": "0f6666b393cc7e18433d6c19c147742b87ad93c96896ac9676202f0dd79976c3",
+                "ground_truth": "Balance 341.30 USD",
+                "transcription": "Balance 341.30 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-one_line-1",
+                "family": "one_line",
+                "case_sha256": "4a91887d95fe87aefb9d73a406e3e1f6dcefc05a4f6ae9dd9e876d045f2c2f97",
+                "ground_truth": "Balance 571.97 USD",
+                "transcription": "Balance 571.97 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-one_line-2",
+                "family": "one_line",
+                "case_sha256": "ad899b8df67b103a96af6cd15d1342f9bd81634263776df3e2128a44b3281812",
+                "ground_truth": "Balance 650.15 USD",
+                "transcription": "Balance 650.15 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-one_line-3",
+                "family": "one_line",
+                "case_sha256": "e84ed733b2f65ec4031ff1a4a59bad86382b74f2100dff4b36c37b24f41abeac",
+                "ground_truth": "Balance 916.35 USD",
+                "transcription": "Balance 916.35 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-skew-0",
+                "family": "skew",
+                "case_sha256": "d300c2107c316c2ba910ac82a6df3c877ff1d49784d5e3b47071c8a112fa2b60",
+                "ground_truth": "Reference 15706\nBalance 283.46 USD",
+                "transcription": "Reference 15706\nBalance 283.46 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "development-skew-1",
+                "family": "skew",
+                "case_sha256": "d30c9460f7127c95cf6e4534289ebaece37a89647fb3bc067ea363e58854c857",
+                "ground_truth": "Reference 91351\nBalance 647.78 USD",
+                "transcription": "Reference 91351\nBalance 647.78 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 4
+              },
+              {
+                "id": "development-skew-2",
+                "family": "skew",
+                "case_sha256": "a14306b2432c5b7b49d497e4d3c64208fa4f0f714f5b83d1b46ccc3c9f0f5d57",
+                "ground_truth": "Reference 85432\nBalance 784.56 USD",
+                "transcription": "_wierence 85432\nBalance 784.56 USD",
+                "cer": 0.08823529411764706,
+                "error": true,
+                "baseline_review": true,
+                "challenger_review": true,
+                "applicable": false,
+                "coverage": {
+                  "status": "not_applicable",
+                  "reason": "ambiguous_layout"
+                },
+                "ocr_calls": 4
+              },
+              {
+                "id": "development-skew-3",
+                "family": "skew",
+                "case_sha256": "f5f57a30c03ccfa5535d7b6a407c5bee53b8cf10a015f4cc4541c1540a619642",
+                "ground_truth": "Reference 14445\nBalance 307.76 USD",
+                "transcription": "Reference 14445\nBalance 307.76 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": false,
+                "coverage": {
+                  "status": "not_applicable",
+                  "reason": "ambiguous_layout"
+                },
+                "ocr_calls": 4
+              }
+            ],
+            "heldout": [
+              {
+                "id": "heldout-clean-0",
+                "family": "clean",
+                "case_sha256": "981b6e73deec374cf7a299e8583f49636e9931f9e7dfe929cd5aaed45b40f44a",
+                "ground_truth": "Reference 97347\nBalance 818.41 USD",
+                "transcription": "Reference 97347\nBalance 818.41 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-clean-1",
+                "family": "clean",
+                "case_sha256": "fc55191ec64a8daac370c69d573fec9072bca72bde95bd89f03783adab4dfd62",
+                "ground_truth": "Reference 55631\nBalance 616.12 USD",
+                "transcription": "Reference 55631\nBalance 616.12 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-clean-2",
+                "family": "clean",
+                "case_sha256": "1e53c3a197adc3d49f22519553ed5c64b222c828a4f369a21b97a1b12759a69d",
+                "ground_truth": "Reference 47620\nBalance 852.46 USD",
+                "transcription": "Reference 47620\nBalance 852.46 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-clean-3",
+                "family": "clean",
+                "case_sha256": "ff914ef44fa136502e04bde563ecb0c7570aeea423e5d7df96a812fbf6ce6d32",
+                "ground_truth": "Reference 40633\nBalance 219.57 USD",
+                "transcription": "Reference 40633\nBalance 219.57 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-faint_header-0",
+                "family": "faint_header",
+                "case_sha256": "f3cd1d477661f61f805c9f8559ac974644822652798fe9404a8f2c0db0e75d9c",
+                "ground_truth": "Reference 95935\nBalance 546.60 USD",
+                "transcription": "Reference 95935\nBalance 546.60 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-faint_header-1",
+                "family": "faint_header",
+                "case_sha256": "837dfbd434e9403ff50e20260d717d936e3a7e238ae927770a8dacc8567852d7",
+                "ground_truth": "Reference 76678\nBalance 252.85 USD",
+                "transcription": "Balance 252.85 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": true,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 4
+              },
+              {
+                "id": "heldout-faint_header-2",
+                "family": "faint_header",
+                "case_sha256": "51196da4b742188b014f72f29a0b14aefbfa622f9b9c720c19652b19f27668c7",
+                "ground_truth": "Reference 71196\nBalance 106.92 USD",
+                "transcription": "Balance 106.92 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-faint_header-3",
+                "family": "faint_header",
+                "case_sha256": "5a3da90e958d43c1acd5d260738c296924dd5f2d3bdadb373de090154916dc18",
+                "ground_truth": "Reference 97987\nBalance 356.89 USD",
+                "transcription": "Balance 356.89 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-tiny_header-0",
+                "family": "tiny_header",
+                "case_sha256": "6e897ce5d248a87df1d97216e5d32f39db71120f53017a467da9698756302620",
+                "ground_truth": "Reference 20670\nBalance 974.40 USD",
+                "transcription": "Balance 974.40 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-tiny_header-1",
+                "family": "tiny_header",
+                "case_sha256": "81c782e31142953b5980a2f960728a1bf8b78881c817e0301b9af692d72ca60d",
+                "ground_truth": "Reference 53509\nBalance 539.13 USD",
+                "transcription": "Balance 539.13 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-tiny_header-2",
+                "family": "tiny_header",
+                "case_sha256": "ba488d6be183b5332acbb89e94947272fb6d8aae76d69eac93e42d27ef3c842b",
+                "ground_truth": "Reference 75663\nBalance 111.61 USD",
+                "transcription": "Balance 111.61 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-tiny_header-3",
+                "family": "tiny_header",
+                "case_sha256": "e476100ee9cec4f638faf820244c6cd5743269e99d9bf747257694bc3dfb3d3a",
+                "ground_truth": "Reference 71000\nBalance 245.66 USD",
+                "transcription": "Balance 245.66 USD",
+                "cer": 0.47058823529411764,
+                "error": true,
+                "baseline_review": false,
+                "challenger_review": true,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 1,
+                  "suggest_review": true
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-three_lines-0",
+                "family": "three_lines",
+                "case_sha256": "d0e2a4fff503a8800240122378622aa07b731e463750591528db98f00013bfcb",
+                "ground_truth": "Reference 46630\nBalance 422.30 USD\nReviewed sample",
+                "transcription": "Reference 46630\nBalance 422.30 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-three_lines-1",
+                "family": "three_lines",
+                "case_sha256": "7ae705f5166d0674bab9a279004b4f5c2bd44482b794ec2492ff5440787c1c62",
+                "ground_truth": "Reference 27223\nBalance 637.19 USD\nReviewed sample",
+                "transcription": "Reference 27223\nBalance 637.19 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-three_lines-2",
+                "family": "three_lines",
+                "case_sha256": "a5820fc5d3a80cfac8a5016ace7e82c5d5c5160116a07c39b754488283faad97",
+                "ground_truth": "Reference 20106\nBalance 159.34 USD\nReviewed sample",
+                "transcription": "Reference 20106\nBalance 159.34 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-three_lines-3",
+                "family": "three_lines",
+                "case_sha256": "59a3a3c9194b8544fe6f8e97ebc0ec68a8d87ca372b0ce53568c3b9ff2537cab",
+                "ground_truth": "Reference 34331\nBalance 527.19 USD\nReviewed sample",
+                "transcription": "Reference 34331\nBalance 527.19 USD\nReviewed sample",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 3,
+                  "ocr_lines": 3,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-one_line-0",
+                "family": "one_line",
+                "case_sha256": "9050adc3e5364b9ece074641458aa28ea8bba19e5d4ce3393ec165c3db2a31f4",
+                "ground_truth": "Balance 747.94 USD",
+                "transcription": "Balance 747.94 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-one_line-1",
+                "family": "one_line",
+                "case_sha256": "df25b7fabc55565cc747c88d16b6711595064148488cdabb80b4204847b15277",
+                "ground_truth": "Balance 830.11 USD",
+                "transcription": "Balance 830.11 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-one_line-2",
+                "family": "one_line",
+                "case_sha256": "b807ac262abae37dfde58f279cb6d227c543f3e578436fdc51b60ddbe7643e0a",
+                "ground_truth": "Balance 610.21 USD",
+                "transcription": "Balance 610.21 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-one_line-3",
+                "family": "one_line",
+                "case_sha256": "08e47bc24a1a115220b68d479b019a6322e00b6386ad1d846c2f0a0f8391cb13",
+                "ground_truth": "Balance 417.72 USD",
+                "transcription": "Balance 417.72 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 1,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-skew-0",
+                "family": "skew",
+                "case_sha256": "f2d4789d0f0e6c9c5213b622195d0124390b8a47a76d37ec05f29fc15d718dd8",
+                "ground_truth": "Reference 29555\nBalance 310.84 USD",
+                "transcription": "Reference 29555\nBalance 310.84 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 2,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-skew-1",
+                "family": "skew",
+                "case_sha256": "b016460aa7ac8f029ce9f8675bedb443d471e71287cfd50fcd0bcb33e2ec2563",
+                "ground_truth": "Reference 90135\nBalance 694.88 USD",
+                "transcription": "Reference 90135\nBalance 694.88 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": true,
+                "coverage": {
+                  "status": "evaluated",
+                  "candidate": "vision-line-coverage-v1",
+                  "ink_bands": 1,
+                  "ocr_lines": 2,
+                  "suggest_review": false
+                },
+                "ocr_calls": 2
+              },
+              {
+                "id": "heldout-skew-2",
+                "family": "skew",
+                "case_sha256": "35507818f6c11f654f6b4c1b746a6aefe2e35d97886478209163c8b6782c79e3",
+                "ground_truth": "Reference 16379\nBalance 263.80 USD",
+                "transcription": "_wierence 16379\nBalance 263.80 USD",
+                "cer": 0.08823529411764706,
+                "error": true,
+                "baseline_review": true,
+                "challenger_review": true,
+                "applicable": false,
+                "coverage": {
+                  "status": "not_applicable",
+                  "reason": "ambiguous_layout"
+                },
+                "ocr_calls": 4
+              },
+              {
+                "id": "heldout-skew-3",
+                "family": "skew",
+                "case_sha256": "a6f3ea955cef54b9e629bee0fe102a12c2b23e829a0b41467f890ddb98a03876",
+                "ground_truth": "Reference 85290\nBalance 797.35 USD",
+                "transcription": "Reference 85290\nBalance 797.35 USD",
+                "cer": 0.0,
+                "error": false,
+                "baseline_review": false,
+                "challenger_review": false,
+                "applicable": false,
+                "coverage": {
+                  "status": "not_applicable",
+                  "reason": "ambiguous_layout"
+                },
+                "ocr_calls": 4
+              }
+            ]
+          },
+          "summaries": {
+            "development": {
+              "n": 24,
+              "errors": 8,
+              "baseline_flagged_errors": 2,
+              "challenger_flagged_errors": 8,
+              "baseline_false_positives": 0,
+              "challenger_false_positives": 0,
+              "new_errors": 6,
+              "new_false_positives": 0,
+              "applicable": 22,
+              "mean_cer": 0.14093137254901963,
+              "total_ocr_calls": 56
+            },
+            "heldout": {
+              "n": 24,
+              "errors": 8,
+              "baseline_flagged_errors": 2,
+              "challenger_flagged_errors": 8,
+              "baseline_false_positives": 0,
+              "challenger_false_positives": 0,
+              "new_errors": 6,
+              "new_false_positives": 0,
+              "applicable": 22,
+              "mean_cer": 0.14093137254901963,
+              "total_ocr_calls": 54
+            }
+          },
+          "production_authorized": false
+        },
+        "flowcert": {
+          "status": "executed",
+          "scope": "canonical_digest_crosscheck",
+          "digest": "cf594557ba4d969b70a73607d4c6a14bbf4a07a95d50a4a08c7211ee46d0def8",
+          "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+          "scientific_certification": false
+        },
+        "decision": "SYNTHETIC_GATE_PASS",
+        "production_authorized": false
+      },
+      "record_sha256": "04fa4be75b2b6388e59a3fc5c7d10afa3548478afb7e1233b240201577488b22"
+    }
+  ]
+}
