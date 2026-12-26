@@ -1,4 +1,4 @@
-"""Local, audit-only TUCH-Vision 0.12.0 adapter; Python 3.11+."""
+"""Local, audit-only TUCH-Vision 0.13.0 adapter; Python 3.11+."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 CORE_VERSION = "0.2.1"
 MAX_FILE = 50 * 1024 * 1024
 MAX_EXPANDED = 250 * 1024 * 1024
@@ -161,6 +161,10 @@ def audit(args):
         raise RuntimeError("OCR requested but native Tesseract or requested language unavailable")
     if (args.adaptive or args.multipath or args.observer) and not args.ocr:
         raise ValueError("adaptive/multipath requires --ocr")
+    if getattr(args,"supervisor_shadow",False) and (not args.observer or any(getattr(args,k,False) for k in ("insight_shadow","selector_shadow","recovery_shadow"))):
+        raise ValueError("--supervisor-shadow requires --observer and --ocr; choose one recovery mode")
+    if getattr(args,"supervisor_budget",None) is not None and not getattr(args,"supervisor_shadow",False):
+        raise ValueError("--supervisor-budget requires --supervisor-shadow")
     if getattr(args,"insight_shadow",False) and (not args.observer or getattr(args,"selector_shadow",False) or getattr(args,"recovery_shadow",False)):
         raise ValueError("--insight-shadow requires --observer and --ocr; choose one recovery mode")
     if getattr(args,"insight_budget",None) is not None and not getattr(args,"insight_shadow",False):
@@ -217,7 +221,7 @@ def audit(args):
                 units, report = len(r.units), r.to_markdown()
                 status = "review" if not units or any(u.status != "ok" for u in r.units) else "completed"
                 if args.ocr:
-                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False), recovery_shadow=getattr(args,"recovery_shadow",False), selector_shadow=getattr(args,"selector_shadow",False), insight_shadow=getattr(args,"insight_shadow",False), insight_budget=getattr(args,"insight_budget",None))
+                    rows = audit_units(r.units, args.ocr_lang, adaptive=args.adaptive, multipath=args.multipath, observer=args.observer, coverage_shadow=getattr(args,"coverage_shadow",False), recovery_shadow=getattr(args,"recovery_shadow",False), selector_shadow=getattr(args,"selector_shadow",False), insight_shadow=getattr(args,"insight_shadow",False), insight_budget=getattr(args,"insight_budget",None), supervisor_shadow=getattr(args,"supervisor_shadow",False), supervisor_budget=getattr(args,"supervisor_budget",None))
                     if args.adaptive or args.multipath or args.observer:
                         if args.observer:
                             from observer import policy_digest
@@ -235,13 +239,16 @@ def audit(args):
                             treatment_counts[action] = treatment_counts.get(action,0)+1
                     ocr_counts = {key: sum(row["status"] == key for row in rows)
                                   for key in ("recognized", "empty", "failed", "missing_media")}
-                    if getattr(args,"recovery_shadow",False) or getattr(args,"selector_shadow",False) or getattr(args,"insight_shadow",False):
+                    if getattr(args,"recovery_shadow",False) or getattr(args,"selector_shadow",False) or getattr(args,"insight_shadow",False) or getattr(args,"supervisor_shadow",False):
                         recovered=[row["recovery_shadow"] for row in rows if "recovery_shadow" in row]
                         recovery_summary={"suggestions":sum(x["status"]=="suggested" for x in recovered), "extra_attempts":sum(x["extra_calls"] for x in recovered), "evaluated":len(recovered)}
                         if getattr(args,"selector_shadow",False):
                             recovery_summary.update({"selector":True,"cache_hits":sum(x.get("cache_hits",0) for x in recovered),"route_evaluations":sum(x.get("route_evaluations",0) for x in recovered),"pruned":sum(x["reason"]=="impossible_unique_insertion" for x in recovered)})
                         if getattr(args,"insight_shadow",False):
                             recovery_summary.update({"insight":True,"budget":getattr(args,"insight_budget",None) if getattr(args,"insight_budget",None) is not None else 6,"cache_hits":sum(x.get("cache_hits",0) for x in recovered),"budget_exhausted":sum(x["reason"]=="budget_exhausted" for x in recovered),"scout_pruned":sum(x["reason"] in ("impossible_sparse_insertion","impossible_unique_insertion") for x in recovered)})
+                            if recovery_summary["budget_exhausted"]:status="review"
+                        if getattr(args,"supervisor_shadow",False):
+                            recovery_summary.update({"supervisor":True,"budget":getattr(args,"supervisor_budget",None) if getattr(args,"supervisor_budget",None) is not None else 6,"choices":{k:sum(x.get("choice")==k for x in recovered) for k in ("v10","v11","v12","skip")},"budget_exhausted":sum(x["reason"]=="budget_exhausted" for x in recovered),"cache_hits":sum(x.get("cache_hits",0) for x in recovered)})
                             if recovery_summary["budget_exhausted"]:status="review"
                         if recovery_summary["suggestions"] or any(x["status"]=="failed" for x in recovered):status="review"
                     report += ocr_markdown(rows, args.ocr_lang)
@@ -279,6 +286,8 @@ def main(argv=None):
             p.add_argument("--adaptive", action="store_true")
             p.add_argument("--multipath",action="store_true")
             p.add_argument("--observer",action="store_true")
+            p.add_argument("--supervisor-shadow",action="store_true",help="experimental evidence-conditioned strategy supervisor")
+            p.add_argument("--supervisor-budget",type=int,choices=range(7),default=None,help="max extra OCR attempts per image (default 6)")
             p.add_argument("--insight-shadow",action="store_true",help="experimental staged risk-first recovery")
             p.add_argument("--insight-budget",type=int,choices=range(7),default=None,help="max extra OCR attempts per image (default 6)")
             p.add_argument("--selector-shadow",action="store_true",help="experimental efficient recovery with per-audit exact-raster cache")
