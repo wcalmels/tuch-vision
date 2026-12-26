@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "policy_id": "TV06-MP-01",
+  "max_calls": 4,
+  "strong_confidence": 92.0,
+  "minimum_confidence_gain": 8.0,
+  "minimum_recovery_confidence": 65.0,
+  "minimum_length_ratio": 0.8,
+  "minimum_recovery_chars": 4,
+  "max_pixels": 25000000,
+  "group_routes": {
+    "skew": ["deskew_contrast_scale2", "deskew", "contrast_sharp"],
+    "soft": ["contrast_sharp_scale2", "contrast_sharp", "scale2"],
+    "tiny": ["contrast_scale2", "scale2", "contrast_sharp"],
+    "faint": ["contrast", "contrast_scale2", "contrast_otsu"],
+    "blank": ["contrast_scale2", "contrast_otsu", "contrast_sharp_scale2"],
+    "normal": ["deskew_contrast_scale2", "contrast_sharp_scale2", "contrast_otsu"]
+  }
+}
