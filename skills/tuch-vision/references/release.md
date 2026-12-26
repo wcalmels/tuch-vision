@@ -53,3 +53,8 @@ Opt-in bilingual labeled-field extraction and bounded arithmetic/explicit full-o
 checks for invoice, order, dispatch; limited metadata for contract and report.
 Native text, native-text PDF and explicit image OCR. No complex layout understanding,
 tax validity, automatic linkage or production authorization. See docintel.md.
+
+## V0.16.0
+Opt-in multi-item table extraction and cumulative partial-order ledger with
+explicit links, source hashes and line references. English OCR shadow alternatives
+only; no automatic repair or promotion. V0.15 remains unchanged. See semantic.md.
