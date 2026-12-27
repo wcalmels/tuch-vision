@@ -1,0 +1,315 @@
+{
+  "scope": "synthetic grid geometry, nine cell OCR checks and historical replay; no real documents",
+  "geometry": [
+    {
+      "id": "clean",
+      "expected": "grid_detected",
+      "actual": "grid_detected",
+      "max_line_error_px": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "wide",
+      "expected": "grid_detected",
+      "actual": "grid_detected",
+      "max_line_error_px": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "single",
+      "expected": "grid_detected",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "fail"
+    },
+    {
+      "id": "tall",
+      "expected": "grid_detected",
+      "actual": "grid_detected",
+      "max_line_error_px": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "blur",
+      "expected": "grid_detected",
+      "actual": "grid_detected",
+      "max_line_error_px": 0,
+      "outcome": "pass"
+    },
+    {
+      "id": "broken",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    },
+    {
+      "id": "merged",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    },
+    {
+      "id": "broken-h",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    },
+    {
+      "id": "rotated",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    },
+    {
+      "id": "blank",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    },
+    {
+      "id": "overbudget",
+      "expected": "abstain",
+      "actual": "abstain",
+      "max_line_error_px": null,
+      "outcome": "pass"
+    }
+  ],
+  "geometry_counts": {
+    "pass": 10,
+    "fail": 1
+  },
+  "grid_ocr": {
+    "expected_cells": 9,
+    "observed_cells": 9,
+    "exact": 9,
+    "cells": [
+      {
+        "row": 0,
+        "col": 0,
+        "expected": "SKU",
+        "actual": "SKU",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "expected": "Quantity",
+        "actual": "Quantity",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "expected": "Unit",
+        "actual": "Unit",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "expected": "SALT",
+        "actual": "SALT",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "expected": "28",
+        "actual": "28",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "expected": "t",
+        "actual": "t",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "expected": "SEAL",
+        "actual": "SEAL",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "expected": "2",
+        "actual": "2",
+        "ocr_status": "read",
+        "exact": true
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "expected": "unit",
+        "actual": "unit",
+        "ocr_status": "read",
+        "exact": true
+      }
+    ],
+    "calls": 9,
+    "geometry_status": "grid_detected"
+  },
+  "regional_replay": [
+    {
+      "id": "ocr_en",
+      "status": "abstain",
+      "baseline": {
+        "status": "review",
+        "matched_fields": 5,
+        "total_fields": 7,
+        "issues": [
+          "missing:net",
+          "missing:unit",
+          "unrecognized_line"
+        ]
+      },
+      "routes": [
+        {
+          "status": "review",
+          "matched_fields": 5,
+          "total_fields": 7,
+          "issues": [
+            "missing:net",
+            "missing:unit",
+            "unrecognized_line"
+          ]
+        },
+        {
+          "status": "review",
+          "matched_fields": 5,
+          "total_fields": 7,
+          "issues": [
+            "missing:net",
+            "missing:unit",
+            "unrecognized_line"
+          ]
+        }
+      ],
+      "candidate": null,
+      "calls": 17,
+      "seconds": 1.926
+    },
+    {
+      "id": "ocr_degraded",
+      "status": "abstain",
+      "baseline": {
+        "status": "review",
+        "matched_fields": 5,
+        "total_fields": 7,
+        "issues": [
+          "missing:net",
+          "missing:unit",
+          "unrecognized_line"
+        ]
+      },
+      "routes": [
+        {
+          "status": "review",
+          "matched_fields": 5,
+          "total_fields": 7,
+          "issues": [
+            "missing:net",
+            "missing:unit",
+            "unrecognized_line"
+          ]
+        },
+        {
+          "status": "review",
+          "matched_fields": 0,
+          "total_fields": 7,
+          "issues": [
+            "unknown_type"
+          ]
+        }
+      ],
+      "candidate": null,
+      "calls": 17,
+      "seconds": 1.932
+    },
+    {
+      "id": "ocr_es",
+      "status": "blocked",
+      "baseline": null,
+      "routes": [],
+      "candidate": null,
+      "calls": null,
+      "seconds": 0.0
+    }
+  ],
+  "engines": {
+    "flowcert": {
+      "status": "executed",
+      "scope": "canonical_digest_crosscheck",
+      "digest": "74ea0a91609b9086cfe3cca3272ccfb3102248af47bedeb50eceabe32687b472",
+      "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+      "scientific_certification": false
+    },
+    "tade": {
+      "status": "executed",
+      "scope": "candidate_metadata_gate",
+      "candidate": {
+        "id": "vision-review-visual",
+        "dependencies": [],
+        "domain": "Local document audit; human-reviewed candidate only",
+        "tests": [
+          "independent_ground_truth",
+          "held_out_regression"
+        ],
+        "status": "CANDIDATE",
+        "production_authorized": false
+      },
+      "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+      "automatic_learning": false
+    },
+    "phics": {
+      "status": "not_applicable",
+      "reason": "no_validated_visual_baseline"
+    }
+  },
+  "production_authorized": false,
+  "development_baseline": {
+    "geometry_counts": {
+      "pass": 7,
+      "fail": 3
+    },
+    "failures": [
+      {
+        "id": "single",
+        "expected": "grid_detected",
+        "actual": "abstain",
+        "max_line_error_px": null,
+        "outcome": "fail"
+      },
+      {
+        "id": "broken",
+        "expected": "abstain",
+        "actual": "grid_detected",
+        "max_line_error_px": null,
+        "outcome": "fail"
+      },
+      {
+        "id": "merged",
+        "expected": "abstain",
+        "actual": "grid_detected",
+        "max_line_error_px": null,
+        "outcome": "fail"
+      }
+    ],
+    "note": "Development correction to partial separator detection; not held-out evidence."
+  }
+}
