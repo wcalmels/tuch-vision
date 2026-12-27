@@ -65,3 +65,14 @@ No production promotion. Real FlowCert digest and TADE candidate metadata
 executed on an anomalous synthetic ledger; PhiCS remains uncalibrated.
 No real documents, arbitrary tables, target agent installation or commercial
 listing validated.
+
+## V0.17 observed results
+224 unit tests passed (20 added), six inherited real-engine checks, five core smoke
+checks and five supervisor lineage records verified. Geometry development initially
+missed broken/merged dividers; added partial-separator detection and reran the
+development suite (not held-out). Final 10/11 geometry expectations met; the
+one-row fixture conservatively abstained. Nine of nine cell strings matched on a
+single clean synthetic grid; no real-world accuracy claim. Historical OCR replay
+gave zero candidate suggestions; English cases remain unresolved, Spanish blocked
+(English-only shadow, spa unavailable). FlowCert and TADE actual checks executed;
+PhiCS remains uncalibrated. No automatic OCR promotion or commercial release.
