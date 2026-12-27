@@ -58,3 +58,8 @@ tax validity, automatic linkage or production authorization. See docintel.md.
 Opt-in multi-item table extraction and cumulative partial-order ledger with
 explicit links, source hashes and line references. English OCR shadow alternatives
 only; no automatic repair or promotion. V0.15 remains unchanged. See semantic.md.
+
+## V0.17.0
+Opt-in ruled-grid region reconstruction, cell bounding boxes and bounded native OCR;
+regional horizontal-band OCR shadow proposals without promotion; market positioning
+note. Existing semantic and structural audit unchanged.
