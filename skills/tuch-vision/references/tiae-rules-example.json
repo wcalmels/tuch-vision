@@ -1,0 +1,1 @@
+{"schema":"tiae-rules/1","pack_id":"logistics-demo","rules":[{"id":"net-check","op":"mul_eq","keys":["po.qty","po.price","po.net"],"severity":"critical"}]}
