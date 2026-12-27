@@ -63,3 +63,8 @@ only; no automatic repair or promotion. V0.15 remains unchanged. See semantic.md
 Opt-in ruled-grid region reconstruction, cell bounding boxes and bounded native OCR;
 regional horizontal-band OCR shadow proposals without promotion; market positioning
 note. Existing semantic and structural audit unchanged.
+
+## V0.18.0
+Independent stdlib-only TIAE kernel with explicit typed claims, source hash binding,
+declarative bounded rules, PASS/FAIL/ABSTAIN findings, evidence graph and digest
+receipt. Native semantic report adapter. Prior modules remain unchanged.
