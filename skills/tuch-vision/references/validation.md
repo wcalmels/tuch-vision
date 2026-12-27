@@ -76,3 +76,13 @@ single clean synthetic grid; no real-world accuracy claim. Historical OCR replay
 gave zero candidate suggestions; English cases remain unresolved, Spanish blocked
 (English-only shadow, spa unavailable). FlowCert and TADE actual checks executed;
 PhiCS remains uncalibrated. No automatic OCR promotion or commercial release.
+
+## V0.18 observed results
+250 unit tests passed (26 new). 25/25 synthetic benchmark expectations met,
+including native semantic adapter, source change, conflicting claims, unit
+mismatch, tampered and rehashed report against trusted anchor. Six inherited
+real-engine checks and five core smoke checks passed; five supervisor records
+verified. FlowCert and TADE executed on a failing synthetic rule; PhiCS remains
+uncalibrated. Standalone ZIP extracted into fresh temporary directory: core
+run and verify PASS with Python -I -S (no site-packages or OCR). No real customer
+data, external extractor integration, authenticity or deployment validation.
