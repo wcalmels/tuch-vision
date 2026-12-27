@@ -1,0 +1,1 @@
+{"schema":"vision-visual/1","images":[{"id":"table","file":"table.png","language":"eng","mode":"grid","roi":[10,10,810,410]},{"id":"form","file":"form.png","language":"eng","mode":"regional_shadow","roi":null}]}
