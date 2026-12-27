@@ -149,3 +149,7 @@ formats and strict limitations. Never use results to authorize payment.
 ## V0.17 visual reconstruction
 See visual.md and visual-manifest-example.json. Explicit ROI for grid, no automatic
 OCR or data substitution. For sensitive reports require human review.
+
+## V0.18 independent audit
+See tiae.md and example manifest/rules; example source digest is placeholder,
+replace with actual authorized file hash. No third-party extraction calls.
