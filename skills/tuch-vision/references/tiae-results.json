@@ -1,0 +1,208 @@
+{
+  "scope": "synthetic claims and native semantic adapter; no real business documents",
+  "cases": [
+    {
+      "id": "amount",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "dispatch",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "invoice",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "balance",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "repeatable_receipt",
+      "expected": true,
+      "actual": true,
+      "outcome": "pass"
+    },
+    {
+      "id": "verify_anchor",
+      "expected": true,
+      "actual": true,
+      "outcome": "pass"
+    },
+    {
+      "id": "tampered_receipt",
+      "expected": false,
+      "actual": false,
+      "outcome": "pass"
+    },
+    {
+      "id": "rehashed_wrong_anchor",
+      "expected": false,
+      "actual": false,
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong_amount",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong_units",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong_currency",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "missing_claim",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "unresolved_claim",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "conflict",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "normalized_agreement",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "tampered_source",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "missing_source",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "overbilling",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "outcome": "pass"
+    },
+    {
+      "id": "wrong_balance",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "outcome": "pass"
+    },
+    {
+      "id": "independent_rule_unaffected",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "same_digest_different_claim",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    },
+    {
+      "id": "native-mul",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "native-eq",
+      "expected": "PASS",
+      "actual": "PASS",
+      "outcome": "pass"
+    },
+    {
+      "id": "adapter_graph_sources",
+      "expected": true,
+      "actual": true,
+      "outcome": "pass"
+    },
+    {
+      "id": "adapter_original_mutated",
+      "expected": "ABSTAIN",
+      "actual": "ABSTAIN",
+      "outcome": "pass"
+    }
+  ],
+  "counts": {
+    "pass": 25,
+    "fail": 0
+  },
+  "sample": {
+    "graph_nodes": 13,
+    "graph_edges": 16,
+    "receipt_sha256": "6c3bf802a067847410300880bd4a93c1d2d0c4b01b61bdbf4b03f087e8851c3b",
+    "sample_counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "ABSTAIN": 0
+    }
+  },
+  "engines": {
+    "flowcert": {
+      "status": "executed",
+      "scope": "canonical_digest_crosscheck",
+      "digest": "026d3bc12bbe23bd598e02a12610de99b829852794ad67f95917fd0cc5bd3403",
+      "module_sha256": "beabf07bfda1ed42c2e7a35f85ac3911e824c44f483a98bc14f504f3b72161f8",
+      "scientific_certification": false
+    },
+    "tade": {
+      "status": "executed",
+      "scope": "candidate_metadata_gate",
+      "candidate": {
+        "id": "vision-review-tiae",
+        "dependencies": [],
+        "domain": "Local document audit; human-reviewed candidate only",
+        "tests": [
+          "independent_ground_truth",
+          "held_out_regression"
+        ],
+        "status": "CANDIDATE",
+        "production_authorized": false
+      },
+      "module_sha256": "57272466db333a6d2cec752cb3e4fc356ab3b741cb2c0274eb53a7912883e590",
+      "automatic_learning": false
+    },
+    "phics": {
+      "status": "not_applicable",
+      "reason": "no_validated_audit_baseline"
+    }
+  },
+  "production_authorized": false,
+  "standalone_smoke": {
+    "mode": "python -I -S extracted standalone core",
+    "run": "PASS",
+    "verify": "PASS",
+    "site_packages": false,
+    "ocr_required": false,
+    "receipt_sha256": "89d73e0e84bc08787d720b12280b57d507bfe33221ae4d49e47359170a6f5293"
+  }
+}
