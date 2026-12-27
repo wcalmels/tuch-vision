@@ -145,3 +145,7 @@ no change to original audit or OCR modes. Local report includes selected fields.
 ## V0.16 table and reconciliation workflow
 Use semantic.py and semantic-manifest-example.json; see semantic.md for supported
 formats and strict limitations. Never use results to authorize payment.
+
+## V0.17 visual reconstruction
+See visual.md and visual-manifest-example.json. Explicit ROI for grid, no automatic
+OCR or data substitution. For sensitive reports require human review.
